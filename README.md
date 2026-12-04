@@ -1,110 +1,206 @@
 # gamwtonkreza2
 
-A daily Greek geography game. Each day, five green dots appear one after another on a
-plain map of Greece, each on a real town or village. Type the name. The closer your answer
-is to the dot, the more points you get: up to 1,000 per round, 5,000 per day.
-After all five rounds, the prefecture (νομός) borders appear on the map.
+**Παίξε:** https://diomidism.github.io/gamwtonkreza2/ · εβδομαδιαίο: https://diomidism.github.io/gamwtonkreza2-weekly/
 
-- Everyone gets the same five places on the same day.
-- A new set starts every day at 00:00 Greek time.
-- Each person plays once a day. The game remembers this in the browser, like Wordle.
-  It isn't a hard lock: clearing the browser's data or using another device lets someone
-  play again.
-- Each day has a number, shown next to the date and in the shared result: 10 November 2026 is #1.
-- Two red boxes in the bottom right corner count the days to a date, then the days since:
-  4 June 2027 ("μέρες χωρίς / με τον Κοντογιάννη") and 26 November 2026 ("μέρες χωρίς / με τον Αχιλλέα").
-  They look exactly like the counter box of the original game, Πάρε 5. On phones they sit at
-  the end of the page, so they never cover the answer box. Set in `BANDS` in `tools/template.html`.
+## TL;DR
 
-## Practice
+- Ημερήσιο παιχνίδι γεωγραφίας της Ελλάδας. Σε έναν άδειο χάρτη εμφανίζονται μία-μία πέντε πράσινες
+  τελείες, η καθεμιά πάνω σε μια πραγματική πόλη ή χωριό. Γράφεις το όνομα. Όσο πιο κοντά πέσεις, τόσο
+  περισσότεροι πόντοι: έως 1.000 τον γύρο, 5.000 τη μέρα.
+- Όλοι παίζουν τα ίδια πέντε μέρη την ίδια μέρα. Καινούργια πεντάδα στις 00:00 ώρα Ελλάδας, ένα παιχνίδι
+  τη μέρα. Το #1 ήταν στις 10 Νοεμβρίου 2026.
+- Μετά το παιχνίδι ο χάρτης γεμίζει: νομοί, πόλεις, λίμνες. Πατάς ένα μέρος και βλέπεις την καρτέλα του,
+  ή πατάς έναν γύρο και τον ξαναβλέπεις.
+- Επίσης: **Αρχείο** με όλες τις προηγούμενες μέρες, **Στατιστικά**, σύνδεσμος με τις ακριβείς σου
+  απαντήσεις και **Εξάσκηση** (5 τυχαίοι γύροι ή ατέρμονο).
+- **Παρέα**: κατάταξη της παρέας, όπου μπαίνεις με ένα όνομα. Τα σκορ σου μπαίνουν μόνα τους, από όποια
+  συσκευή κι αν παίξεις.
+- Το **Εβδομαδιαίο →** πάει στο εβδομαδιαίο παιχνίδι, που είναι το ίδιο ανάποδα: σου δίνει ένα όνομα
+  και πατάς στον χάρτη.
+- Κάθε μέρα βγάζει τα ίδια μέρη με το αδελφό παιχνίδι, το Pinpoint Greece.
 
-`practice.html` is the same game with five random places on every load (still at least 75 km
-apart). Nothing is saved: it never counts as today's game, never changes the statistics or the
-record, and a reload starts a new five. The shared result says "practice" in place of the day
-number and date, and links to the daily game. For now nothing links to the practice page:
-only someone who knows its address can open it. `tools/build.py` writes both pages (`PRACTICE` in
-`tools/template.html`).
+## Αναλυτικά
 
-## Play
+### Το παιχνίδι της μέρας
 
-Open `index.html` in any web browser (double-click it). It works offline, except for
-the fonts. To share it, put the file on any web host, or use the claude.ai link.
+- Κάθε γύρος δείχνει μία πράσινη τελεία. Γράφεις την πόλη ή το χωριό και το διαλέγεις από τη λίστα.
+  Οι πόντοι εξαρτώνται από την απόσταση της απάντησής σου από την τελεία (δες «Βαθμολογία»).
+- Όλοι παίζουν τα ίδια πέντε μέρη την ίδια μέρα, οπότε τα αποτελέσματα συγκρίνονται. Η κλήρωση εξαρτάται
+  μόνο από την ημερομηνία.
+- Ένα παιχνίδι τη μέρα σε κάθε browser, όπως στο Wordle. Το παιχνίδι αποθηκεύεται στον browser, άρα δεν
+  είναι κλείδωμα: αν σβήσεις τα δεδομένα του browser ή πας σε άλλη συσκευή, ξαναπαίζεις.
+- Κάθε μέρα έχει αριθμό, δίπλα στην ημερομηνία και στο αποτέλεσμα που αντιγράφεις: η 10η Νοεμβρίου 2026
+  είναι το #1.
+- Το gamwtonkreza2 και το Pinpoint Greece (https://diomidism.github.io/pinpoint-greece/, η δημόσια
+  εκδοχή, χωρίς τα εσωτερικά αστεία και την κατάταξη) βγάζουν τα ίδια πέντε μέρη κάθε μέρα, με τους
+  ίδιους αριθμούς. Το καθένα κρατά χωριστά τα παιχνίδια του.
+- Δύο κόκκινα κουτιά κάτω δεξιά μετράνε τις μέρες ως μια ημερομηνία και μετά τις μέρες από τότε:
+  4 Ιουνίου 2027 («μέρες χωρίς / με τον Κοντογιάννη») και 26 Νοεμβρίου 2026 («μέρες χωρίς / με τον
+  Αχιλλέα»). Ένα κουτί γίνεται πράσινο από τη μέρα του. Στο κινητό μπαίνουν στο τέλος της σελίδας, για να
+  μην κρύβουν ποτέ το πεδίο της απάντησης.
 
-## How the daily places are chosen
+### Απαντήσεις
 
-Set in `tools/template.html` (`POOL`, `REST`, `MIN_APART`) and `tools/prepare_data.py`:
+- Δεκτές απαντήσεις: 8.022 πόλεις και χωριά, όλα όσα είχαν 100+ κατοίκους σε κάποια απογραφή, εκτός από
+  τα προάστια. Γράφεις με ελληνικά ή λατινικά, με ή χωρίς τόνους.
+- Όποιος μένει σε προάστιο απαντά με την πόλη του: Αθήνα για το Περιστέρι.
+- Η λίστα δείχνει έως 10 μέρη: πρώτα αυτά που ταιριάζουν καλύτερα, μετά τα μεγαλύτερα.
+- Μπορείς να γράψεις και τον νομό: το «νεοχωρι λεσ» βρίσκει το Νεοχώρι Λέσβου. Το τελευταίο γράμμα του
+  νομού μπορεί να λείπει, οπότε πιάνει και το «λεσβος».
+- Αν γράψεις ολόκληρο ένα όνομα, η λίστα δείχνει όλα τα μέρη με αυτό το όνομα, με τον νομό τους. Μόνο
+  τα Νεοχώρια είναι 34.
+- Το «Γαύδος» βγάζει το Καστρί, το κεντρικό χωριό του νησιού, και το «Σαλούγκα» τη Θεσσαλονίκη.
+- **Κλείδωμα** (το λουκετάκι μέσα στο κουτί της απάντησης): αν το ανοίξεις, ένα πάτημα στη λίστα βάζει
+  μόνο το μέρος στο κουτί, και η απάντηση δίνεται όταν πατήσεις «Απάντηση ✓». Έτσι ένα λάθος πάτημα
+  δεν σου τρώει τον γύρο. Η ρύθμιση μένει αποθηκευμένη.
 
-- All five are drawn at random from 5,688 places: every town and village with 100+ people
-  at the latest census (2021 for almost all) that is drawn on the map, except suburbs.
-- Population is the most recent value on Wikidata, not the largest one ever recorded.
-- A suburb is a place inside the built-up area of a bigger town of 5,000+ people:
-  12 km around Athens, 7 km around Thessaloniki, and 1.4 km × √(population ÷ 10,000)
-  around any other town (Patras about 5.7 km, a town of 10,000 about 1.4 km).
-  Piraeus counts as a city of its own.
-- A place does not come back for at least 7 days.
-- The day's five places are at least 75 km apart. Any minimum favours the edges of Greece a
-  little, since a central place has more neighbours to clash with: at 75 km central Greece
-  comes up about 7–10% less often than its fair share (about 15% at 100 km, 2–4% at 50 km).
-- The draw comes from the date alone, so every browser gets the same places.
-- Most places in Greece are villages, so about 6 in 7 dots land on a village of under 1,000 people,
-  and about 2 in 5 on one of under 250.
+### Μετά τον πέμπτο γύρο
 
-You can answer with any of 8,014 Greek towns and villages (100+ people at some census, suburbs left out), in Greek or Latin letters. Someone in a suburb answers with the city, e.g. Αθήνα for Peristeri.
-Nicknames work too: typing "Σαλούγκα" offers Θεσσαλονίκη (`ALIASES` in `tools/template.html`).
+- Τα αποτελέσματα δείχνουν το συνολικό σκορ, το ρεκόρ σου, τους τέλειους γύρους, την πιο κοντινή και την
+  πιο μακρινή απάντηση και τη μέση απόσταση.
+- Ο χάρτης γεμίζει: σύνορα νομών, 18 λίμνες και το περίγραμμα του Δήμου Θεσσαλονίκης. Το κουτί
+  **Χάρτης** ορίζει τι άλλο φαίνεται:
+  - **Απαντήσεις**: οι απαντήσεις σου ως μπλε τελείες, η καθεμιά με διακεκομμένη γραμμή ως την πράσινη.
+  - **Νομοί**: οι 54 νομοί (όπως πριν το 2011), οι πρωτεύουσές τους με ★ και τα ονόματα των μεγαλύτερων
+    νησιών.
+  - **Πόλεις**: τελείες για τις πόλεις από το μέγεθος που διαλέγεις (100k, 50k, 10k, 5k, 1k, 500 ή 100),
+    και τα προάστια ως κόκκινοι κύκλοι. Τα τέσσερα μικρότερα μεγέθη κρύβονται πίσω από ένα βελάκι· τα
+    ανοίγεις πατώντας όλη τη λέξη «Πόλεις». Όσο μεγεθύνεις, εμφανίζονται περισσότερα ονόματα.
+- Αν μεγεθύνεις στον Θερμαϊκό και τη Χαλκιδική, ο χάρτης δείχνει λεπτομερή ακτογραμμή από το
+  OpenStreetMap.
+- Κάθε τετράγωνο γύρου (και κάθε γραμμή στη λίστα των γύρων) ξανανοίγει εκείνον τον γύρο και μεγεθύνει
+  τον χάρτη εκεί. Επιστρέφεις με «← Αποτελέσματα», με το ίδιο τετράγωνο ή με Esc.
 
-## Results screen
+### Καρτέλα μέρους
 
-Total score, best score, perfect rounds (exact answers), the closest and the farthest guess of
-the day, and the day's average distance next to your average over all earlier games.
+Πατάς ένα όνομα, μια τελεία, το ★ μιας πρωτεύουσας ή μια από τις τελείες του παιχνιδιού και βλέπεις την
+καρτέλα του μέρους: όνομα, νομό (ή «Προάστιο»), πληθυσμό, απόσταση από την τελεία του γύρου, και
+συνδέσμους για Βικιπαίδεια και Google Maps. Δεν ανοίγει όσο παίζεται ένας γύρος.
 
-## Look
+### Αρχείο
 
-One light look on every device, using WorldsWire's exact light palette: black text and
-outlines (#13110f) on beige (#f5f1ec), cards #f8f5f1, grey #46413e, a green target dot
-(#22c55e) and a blue guess dot (#3b82f6). Inter for text, IBM Plex Mono for numbers
-and labels. IBM Plex Mono has no Greek letters, so Greek falls back to Inter.
+- Το **Αρχείο** δείχνει όλες τις μέρες ως σήμερα, με το σκορ σου.
+- Μια μέρα ανοίγει και από τη διεύθυνση: το `…/pinpoint-greece/#5` ανοίγει τη μέρα #5. Μια μελλοντική
+  μέρα ανοίγει το σημερινό παιχνίδι.
+- Μια παλιά μέρα που δεν την τελείωσες την ίδια μέρα παίζεται κι αργότερα. Έχει την ένδειξη «Αρχείο» και
+  δεν μετράει στα στατιστικά, στο σερί και στο ρεκόρ.
 
-## Statistics
+### Μοίρασμα
 
-The **Στατιστικά** button (top of the page, and on the results screen) opens a window with:
-games played, average score, best score, current streak (and longest), perfect rounds in
-total, the closest guess ever, the average distance over all rounds, the share of green
-rounds (800+ points), and every past day with its five places and your answers.
+- Η **Αντιγραφή αποτελέσματος** αντιγράφει το αποτέλεσμα της μέρας με χρωματιστά τετράγωνα, έτοιμο για
+  επικόλληση σε μια συνομιλία. Το κουμπί από κάτω («Είμαι η Μαριλένα…») αντιγράφει το ίδιο.
+- Αν τσεκάρεις το **Μοιράσου τις ακριβείς απαντήσεις σου**, μπαίνει κι ένας σύνδεσμος με τις απαντήσεις
+  και το όνομά σου. Όποιος τον ανοίξει και έχει παίξει ήδη εκείνη τη μέρα, βλέπει τα αποτελέσματά σου
+  (μόνο για ανάγνωση). Αν δεν την έχει παίξει, την παίζει πρώτα και μετά εμφανίζεται το κουμπί «Δες τα
+  αποτελέσματα».
 
-They are worked out from the games saved in the browser, so they survive reloads and
-closing the browser. They are lost only if the browser's data is cleared, in a private
-window, or on another device or browser.
+### Στατιστικά
 
-## Saved games
+Τα **Στατιστικά** (πάνω στη σελίδα και στα αποτελέσματα) δείχνουν παιχνίδια, μέσο σκορ, ρεκόρ, τρέχον
+και μεγαλύτερο σερί, τέλειους γύρους, την πιο κοντινή απάντηση όλων των εποχών, τη μέση απόσταση, το
+ποσοστό των πράσινων γύρων (800+ πόντοι), και κάθε προηγούμενη μέρα με τα πέντε μέρη και τις απαντήσεις
+σου. Βγαίνουν από τα παιχνίδια που είναι αποθηκευμένα σε αυτόν τον browser.
 
-Each browser keeps its own games. `SAVE_V` in `tools/template.html` is the save format:
-raising it forgets every saved game once, including today's once-a-day lock.
+### Κατάταξη (Παρέα)
 
-## Scoring
+- Η συμμετοχή είναι προαιρετική: πατάς **Μπες στην κατάταξη** και διαλέγεις όνομα (ένα όνομα ανά
+  παίκτη). Από εκεί και πέρα κάθε τελειωμένο παιχνίδι στέλνεται μόνο του, μαζί και όσα είχε τελειώσει
+  ο browser πριν μπεις.
+- Τα αποτελέσματα δείχνουν την κατάταξη της μέρας («Η παρέα στο #N»). Θέση παίρνουν μόνο τα παιχνίδια
+  που παίχτηκαν την ίδια τους τη μέρα. Ένα παιχνίδι από το αρχείο φαίνεται με το σκορ του, «–» και
+  «αρχείο».
+- Η **Παρέα** (δίπλα στα Στατιστικά και στο Αρχείο) δείχνει όλους τους παίκτες κατά μέσο σκορ, με τις
+  νίκες τους (πρώτος σε μια μέρα· στις ισοπαλίες νικούν όλοι). Θέση παίρνει όποιος έχει παίξει τουλάχιστον
+  2 μέρες. Πατάς μια μέρα ενός παίκτη και βλέπεις τις απαντήσεις του ή, αν δεν την έχεις παίξει, την
+  παίζεις.
+- Το **Παίξε και από άλλη συσκευή** δείχνει έναν 8ψήφιο κωδικό (ισχύει μία φορά, για 15 λεπτά). Τον
+  γράφεις στην άλλη συσκευή στο «Έχω κωδικό από άλλη συσκευή», και οι δύο συσκευές μετράνε ως εσύ. Μια
+  μέρα που έπαιξες στη μία φαίνεται παιγμένη και στην άλλη, με τα αποτελέσματα και τον χάρτη της. Τα
+  Στατιστικά και το Αρχείο μένουν ανά browser.
+- Το **Βγες από την κατάταξη** σβήνει εσένα και τα σκορ σου από την κατάταξη.
+- Από τη συσκευή δεν στέλνεται τίποτα, μόνο ένας τυχαίος κωδικός και κλειδί που κρατά ο browser. Η
+  κατάταξη βρίσκεται σε μια βάση Supabase.
 
-Exact place (under 0.5 km): 1,000. Otherwise `1000 × (1 − (km/350)^0.954924)^1.196671`,
-a smooth curve through 10 km = 960 and 100 km = 650 that reaches 0 at 350 km.
-Anything 350 km or more away scores 0. Set in `tools/template.html` (`ZERO_KM`, `CURVE_A`, `CURVE_B`).
+### Εβδομαδιαίο
 
-| Distance | 5 km | 10 km | 25 km | 50 km | 75 km | 100 km | 150 km | 200 km | 250 km | 300 km | 350 km |
-|----------|-----:|------:|------:|------:|------:|-------:|-------:|-------:|-------:|-------:|-------:|
-| Points   |  979 |   960 |   905 |   816 |   732 |    650 |    494 |    348 |    213 |     93 |      0 |
+Το κουμπί **Εβδομαδιαίο →** (δίπλα στους γύρους όσο παίζεις, δίπλα στην «Εξάσκηση →» στα αποτελέσματα)
+πάει στο εβδομαδιαίο παιχνίδι, που δουλεύει ανάποδα: σου δίνει ένα όνομα και πατάς στον χάρτη. Έχει
+πέντε μέρη τη βδομάδα και δική του κατάταξη· δες το δικό του README.
 
-A round is green from 800 points (up to about 54 km) and yellow from 400 (up to about 181 km).
-Games saved with an earlier curve keep the points they got then.
+### Εξάσκηση
 
-## What's inside
+Η **Εξάσκηση →** στο τέλος του παιχνιδιού ανοίγει τη σελίδα εξάσκησης, με δύο επιλογές:
 
-- `index.html`: the whole game in one file. `practice.html`: the practice version.
-- `tools/`: what was used to make it. You only need this to change the game.
-  - `template.html`: the page design and the game rules.
-  - `data.json`: the towns and villages, the map shapes and the prefecture borders.
-  - `build.py`: puts `template.html` and `data.json` together into `index.html`.
-    Run `python3 tools/build.py` after any change.
-  - `prepare_data.py` and `places.rq`: how `data.json` was made from
-    [Wikidata](https://query.wikidata.org) and the
-    [Natural Earth](https://www.naturalearthdata.com) map (via the `world-atlas` package).
-  - `prepare_borders.py`: adds the prefecture borders, from the
-    [geoBoundaries](https://www.geoboundaries.org) municipalities of Greece (public domain).
-    Athens' four sectors count as one prefecture and the Islands unit belongs to Piraeus,
-    as before 2011.
+- **5 γύροι**: πέντε τυχαία μέρη, πάλι τουλάχιστον 75 χλμ μεταξύ τους. Με ανανέωση της σελίδας έρχεται
+  καινούργια πεντάδα.
+- **Ατέρμονο**: γύροι χωρίς τέλος. Πάνω φαίνονται το σκορ του τελευταίου γύρου και ο μέσος όρος όλων
+  των γύρων. Κανένα μέρος δεν ξαναβγαίνει μέσα σε 50 γύρους.
+
+Τίποτα στην εξάσκηση δεν αποθηκεύεται και δεν μετράει. Το «← Παιχνίδι» γυρίζει στο παιχνίδι της μέρας.
+
+### Πώς διαλέγονται τα μέρη της μέρας
+
+- Τα πέντε κληρώνονται από 5.688 μέρη: όλες τις πόλεις και τα χωριά του χάρτη με 100+ κατοίκους στην
+  τελευταία απογραφή (2021 σχεδόν για όλα), εκτός από τα προάστια. Ο πληθυσμός είναι η τελευταία τιμή
+  στο Wikidata.
+- Προάστιο είναι ένα μέρος μέσα στον αστικό ιστό μιας πόλης με 5.000+ κατοίκους, τουλάχιστον τρεις
+  φορές μεγαλύτερης: 12 χλμ γύρω από την Αθήνα, 7 χλμ γύρω από τη Θεσσαλονίκη, και
+  1,4 χλμ × √(πληθυσμός ÷ 10.000) γύρω από κάθε άλλη πόλη (για την Πάτρα περίπου 5,7 χλμ). Ο Πειραιάς
+  μετράει ως ξεχωριστή πόλη.
+- Μέρη που μπήκαν αργότερα, από τις ημερομηνίες που γράφονται (οι προηγούμενες μέρες κρατούν τα μέρη
+  τους):
+  - από 16 Νοεμβρίου 2026: το Καστρί της Γαύδου (47 κάτοικοι, κατ' εξαίρεση, για να είναι στο παιχνίδι
+    το νοτιότερο νησί της Ευρώπης) και 11 χωριά σε μικρά νησιά που έλειπαν από τον χάρτη·
+  - από 17 Νοεμβρίου 2026: 7 μέρη που μετρούσαν ως προάστια πριν από τον κανόνα του «τρεις φορές
+    μεγαλύτερη».
+- Ένα μέρος δεν ξαναβγαίνει πριν περάσουν 7 μέρες.
+- Τα πέντε μέρη της μέρας απέχουν μεταξύ τους τουλάχιστον 75 χλμ. Κάθε τέτοιο όριο ευνοεί λίγο τις
+  άκρες της Ελλάδας: η κεντρική Ελλάδα βγαίνει περίπου 7–10% λιγότερο απ' όσο θα της αναλογούσε.
+- Τα περισσότερα μέρη της Ελλάδας είναι χωριά, οπότε περίπου 6 στις 7 τελείες πέφτουν σε χωριό με
+  λιγότερους από 1.000 κατοίκους.
+
+### Βαθμολογία
+
+Ακριβής απάντηση (λιγότερο από 0,5 χλμ): 1.000. Αλλιώς `1000 × (1 − (km/350)^0.954924)^1.196671`, μια
+ομαλή καμπύλη που φτάνει στο 0 στα 350 χλμ.
+
+| Απόσταση | 5 χλμ | 10 χλμ | 25 χλμ | 50 χλμ | 75 χλμ | 100 χλμ | 150 χλμ | 200 χλμ | 250 χλμ | 300 χλμ | 350 χλμ |
+|----------|------:|-------:|-------:|-------:|-------:|--------:|--------:|--------:|--------:|--------:|--------:|
+| Πόντοι   |   979 |    960 |    905 |    816 |    732 |     650 |     494 |     348 |     213 |      93 |       0 |
+
+Ένας γύρος είναι πράσινος από 800 πόντους (έως περίπου 54 χλμ) και κίτρινος από 400 (έως περίπου 181 χλμ).
+
+### Εμφάνιση
+
+Ίδια φωτεινή εμφάνιση σε κάθε συσκευή: μαύρα γράμματα και περιγράμματα σε μπεζ φόντο, πράσινη τελεία
+για το μέρος και μπλε για την απάντησή σου. Γραμματοσειρές Inter για το κείμενο και IBM Plex Mono για
+τους αριθμούς και τις ετικέτες.
+
+### Δεδομένα
+
+- Μέρη και πληθυσμοί: [Wikidata](https://www.wikidata.org) (CC0).
+- Στεριά και λίμνες: [Natural Earth](https://www.naturalearthdata.com) (κοινό κτήμα).
+- Σύνορα νομών και μικρά νησιά: [geoBoundaries](https://www.geoboundaries.org) (κοινό κτήμα).
+- Ακτογραμμή Θερμαϊκού και Χαλκιδικής, Δήμος Θεσσαλονίκης:
+  © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL.
+
+Το `index.html` είναι όλο το παιχνίδι σε ένα αρχείο και το `practice.html` η σελίδα εξάσκησης. Και τα
+δύο φτιάχνονται από ένα πρότυπο κι ένα αρχείο δεδομένων, με scripts που κρατιούνται εκτός αυτού του
+repository.
+
+## Αλλαγές
+
+- **28 Νοε 2026**: η κατάταξη πάει σε δική της βάση και οι συσκευές συνδέονται με 8ψήφιο κωδικό. Ένα
+  παιχνίδι από άλλη συσκευή φαίνεται κι εδώ. Όλη η λέξη «Πόλεις» ανοίγει τα κρυμμένα μεγέθη πόλεων, όχι
+  μόνο το βελάκι. Κλείδωμα της απάντησης: με το λουκετάκι, ένα πάτημα στη λίστα μόνο διαλέγει και η
+  απάντηση δίνεται με «Απάντηση ✓».
+- **27 Νοε 2026**: η κατάταξη της παρέας (Παρέα) και το κουμπί για το εβδομαδιαίο. Η εξάσκηση έχει
+  σύνδεσμο από το τέλος του παιχνιδιού και ατέρμονη επιλογή. Η λίστα απαντήσεων δείχνει 10 μέρη, δέχεται
+  και τον νομό, και με ολόκληρο το όνομα δείχνει όλα τα μέρη που το έχουν. Τα κουτιά με τις μέρες
+  γίνονται πράσινα από τη μέρα τους.
+- **17 Νοε 2026**: 7 πρώην προάστια μπαίνουν στην κλήρωση.
+- **16 Νοε 2026**: το Καστρί (Γαύδος) και 11 χωριά σε μικρά νησιά μπαίνουν στην κλήρωση.
+- **15 Νοε 2026**: αρχείο, σύνδεσμος με τις απαντήσεις, καρτέλα μέρους, επανάληψη γύρων, επιλογές
+  χάρτη (νομοί, πόλεις, λίμνες), λεπτομερής ακτογραμμή Χαλκιδικής· προάστιο πια μόνο δίπλα σε πόλη
+  τουλάχιστον τρεις φορές μεγαλύτερη. Ανοίγει το εβδομαδιαίο.
+- **10 Νοε 2026**: το #1.
