@@ -422,6 +422,27 @@ a.secondary { display: inline-flex; align-items: center; text-decoration: none; 
 .grp .pdays button:hover { background: var(--accent-neon); }
 .grp .pdays .lk { color: var(--muted-foreground); }
 .grp .gmsg { margin: 0 0 10px 36px; font-size: 12.5px; color: var(--muted-foreground); }
+/* the month | all switch of the leaderboard */
+.grpscope { display: inline-flex; justify-self: start; border: 1.5px solid var(--foreground); }
+.grpscope[hidden] { display: none; }
+.grpscope button { background: var(--card); color: var(--foreground); border: 0; border-left: 1px solid var(--border); padding: 7px 14px; font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.grpscope button:first-child { border-left: 0; }
+.grpscope button[aria-pressed="true"] { background: var(--foreground); color: var(--card); }
+.grpscope button:hover:not([aria-pressed="true"]) { background: var(--accent-neon); }
+/* the sign-in window: on each visit, until the player joins or says no for good */
+#lbGate { width: min(460px, calc(100vw - 32px)); max-height: 86vh; padding: 0; overflow: auto; background: var(--background); color: var(--foreground); border: 2px solid var(--foreground); box-shadow: 6px 6px 0 var(--foreground); }
+#lbGate::backdrop { background: rgba(19, 17, 15, .45); }
+#lbGate .gtxt { margin: 0; font-size: 14.5px; }
+#lbGate .gbtns { display: grid; gap: 10px; }
+#lbGate .dlg > * { min-width: 0; }
+#lbGate .gform { display: flex; gap: 8px; }
+#lbgname, #lbgcode { flex: 1 1 0; width: 0; min-width: 0; font: 500 16px var(--body); padding: 0 10px; min-height: 48px; border: 2px solid var(--foreground); border-radius: 0; background: var(--card); color: var(--foreground); }
+#lbGate .gnote { margin: -6px 0 0; font-size: 13px; color: var(--muted-foreground); }
+#lbGate .gnote:empty { display: none; }
+#lbGate .gfoot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; border-top: 1px solid var(--border); padding-top: 12px; }
+#lbGate .gno { display: flex; align-items: center; gap: 8px; font-size: 13.5px; cursor: pointer; }
+#lbGate .gno input { width: 18px; height: 18px; margin: 0; accent-color: var(--foreground); }
+#lbGate .gfoot .linkbtn { margin: 0; font-size: 11.5px; }
 /* the daily and the weekly game, one tap apart */
 .gamesw { display: inline-block; padding: 3px 8px; border: 1.5px solid var(--foreground); background: var(--card); font: 600 10.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; color: var(--foreground); white-space: nowrap; }
 .gamesw:hover, .gamesw:focus-visible { background: var(--accent-neon); outline: none; }
@@ -437,7 +458,7 @@ a.secondary { display: inline-flex; align-items: center; text-decoration: none; 
     <header class="top pad">
       <div class="brand">
         <h1><span class="hname">gamwtonkreza2</span> <span class="practag" id="archtag" hidden>Αρχείο</span></h1>
-        <div class="dateline"><p class="date" id="date"></p><span class="dlinks"><button type="button" class="linkbtn" id="statsBtn">Στατιστικά</button><button type="button" class="linkbtn" id="archBtn">Αρχείο</button><!--lb--><button type="button" class="linkbtn" id="grpBtn">Παρέα</button><!--/lb--></span></div>
+        <div class="dateline"><p class="date" id="date"></p><span class="dlinks"><button type="button" class="linkbtn" id="statsBtn">Στατιστικά</button><button type="button" class="linkbtn" id="archBtn">Αρχείο</button><!--lb--><button type="button" class="linkbtn" id="grpBtn">Leaderboard</button><!--/lb--></span></div>
       </div>
       <p class="tag">Βρες την πόλη ή το χωριό που απεικονίζεται στο χάρτη, όσο πιο κοντά γίνεται κάθε φορά.</p>
       <div class="status">
@@ -590,9 +611,27 @@ a.secondary { display: inline-flex; align-items: center; text-decoration: none; 
 </dialog>
 <dialog id="grp" lang="el" aria-labelledby="grpTitle">
   <div class="dlg">
-    <div class="dlg-head"><h2 id="grpTitle">Παρέα</h2><button type="button" class="dlg-close" id="grpClose" aria-label="Κλείσιμο"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="dlg-head"><h2 id="grpTitle">Leaderboard</h2><button type="button" class="dlg-close" id="grpClose" aria-label="Κλείσιμο"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="grpscope" id="grpScope" role="group" aria-label="Ποιες μέρες μετράνε" hidden><button type="button" data-v="m" id="grpMonth"></button><button type="button" data-v="all">Όλα</button></div>
     <div id="grpBody"></div>
-    <p class="note">Όλοι όσοι είναι στην κατάταξη. Μέσος όρος από όλα τους τα παιχνίδια. Νίκη: πρώτος της μέρας ανάμεσα σε όσους την έπαιξαν την ίδια μέρα. Πάτα ένα όνομα για τις μέρες του/της, και μια μέρα για τις απαντήσεις στον χάρτη.</p>
+    <p class="note">Όλοι όσοι είναι στην κατάταξη. Μέσος όρος από τα παιχνίδια που διαλέγεις πάνω: του μήνα ή όλα. Νίκη: πρώτος της μέρας ανάμεσα σε όσους την έπαιξαν την ίδια μέρα. Πάτα ένα όνομα για τις μέρες του/της, και μια μέρα για τις απαντήσεις στον χάρτη.</p>
+  </div>
+</dialog>
+<dialog id="lbGate" lang="el" aria-labelledby="lbGateTitle">
+  <div class="dlg">
+    <div class="dlg-head"><h2 id="lbGateTitle">Μπες στην κατάταξη</h2><button type="button" class="dlg-close" id="lbGateClose" aria-label="Κλείσιμο"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <p class="gtxt">Μπες στην κατάταξη της παρέας: το σκορ σου θα μπαίνει μόνο του κάθε φορά που τελειώνεις ένα παιχνίδι, από όποια συσκευή κι αν παίζεις.</p>
+    <div class="gbtns"><button type="button" class="primary" id="lbGateName" autofocus>Μπες με όνομα</button><button type="button" class="secondary" id="lbGateCode">Έχω κωδικό από άλλη συσκευή</button></div>
+    <form class="gform" id="lbGateNameForm" hidden novalidate>
+      <input id="lbgname" type="text" maxlength="24" autocomplete="nickname" placeholder="Το όνομά σου" aria-label="Το όνομά σου">
+      <button type="submit" class="primary">Μπες</button>
+    </form>
+    <form class="gform" id="lbGateCodeForm" hidden novalidate>
+      <input id="lbgcode" type="text" inputmode="numeric" maxlength="9" autocomplete="off" placeholder="π.χ. 4821-7390" aria-label="Ο κωδικός από την άλλη συσκευή">
+      <button type="submit" class="primary">Σύνδεση</button>
+    </form>
+    <p class="gnote" id="lbGateNote" aria-live="polite"></p>
+    <div class="gfoot"><label class="gno"><input type="checkbox" id="lbGateNo"> Δεν θέλω να μπω στην κατάταξη</label><button type="button" class="linkbtn" id="lbGateLater">Όχι τώρα</button></div>
 <!--/LB-->
   </div>
 </dialog>
@@ -1888,6 +1927,38 @@ async function lbSendAll() {
     if (g && g.lbSent !== lbMark()) { while (lbBusy) await new Promise(r => setTimeout(r, 100)); if (await lbSubmit(g)) sent++; }
   }
   if (sent) { lbKey = ''; lbLoad(true); }
+  await lbPullAll();
+}
+// the other way round (the owner, 4 Dec 2026): every day of this player on the board that this browser hasn't
+// got as it counted there (played on another device) is fetched and saved here, so «Αρχείο» and «Στατιστικά»
+// are the same on every device. A day played on two devices keeps the game the board counted (the first).
+// The day on show while being played is left to lbLoad (lbImport, or «έπαιξες ήδη από άλλη συσκευή»).
+async function lbPullAll() {
+  if (!lbOn()) return 0;
+  let h;
+  try { h = await rpc(LB_FN.hist, { p_cookie: lbId() }); } catch (e) { return 0; }
+  const me = (h && h.players || []).find(p => p.me);
+  if (!me) return 0;
+  const sum = g => g.guesses.reduce((a, x) => a + x.pts, 0);
+  let got = 0, swapped = false;
+  for (const x of me.days || []) {
+    const day = x.day;
+    if (typeof day !== 'string' || !/^\d{4}-\d\d-\d\d$/.test(day) || day > todayKey() || dayNum(day) < 1) continue;
+    if (S && !S.shared && S.day === day && S.phase !== 'done') continue;
+    const mine = lbMineDone(day);
+    if (mine && sum(mine) === x.total) continue;  // the same game
+    let g;
+    try { g = await rpc(LB_FN.game, { p_cookie: lbId(), p_player: me.pid, p_day: day }); } catch (e) { continue; }
+    const st = lbGameState(day, g, dailyTargets(day));
+    if (!st) continue;
+    store.set('day.' + day, st); got++;
+    if (S && !S.shared && S.day === day) { S = st; view = null; swapped = true; }
+  }
+  if (got) {
+    if (swapped) renderAll();  // (the day on show was another game: it shows the one that counted)
+    if ($('#notice').hidden) setNotice(`Ήρθαν από την κατάταξη ${got === 1 ? '1 μέρα' : got + ' μέρες'} που έπαιξες σε άλλη συσκευή: είναι πια και εδώ, στο Αρχείο και στα Στατιστικά.`);
+  }
+  return got;
 }
 async function lbLoad(force) {
   if (PRACTICE || !S) return;
@@ -1914,14 +1985,20 @@ async function lbLoad(force) {
 }
 // a day played on another device and not started here: its game comes from the board, is saved here and
 // shown as if played here (results, map, statistics); it is marked as sent, so it is never sent again
+// a game from the board -> a finished save of this browser (marked as sent), or null if it doesn't fit the day
+function lbGameState(day, g, targets) {
+  const rs = g && g.found && !g.locked ? g.rounds : null;
+  if (!Array.isArray(rs) || rs.length !== 5) return null;
+  if (!rs.every((r, k) => r.t == null || r.t === targets[k])) return null;  // not this day's places
+  const st = { v: SAVE_V, day, targets: targets.slice(), guesses: rs.map(lbUnround), round: 4, phase: 'done', lbSent: lbMark(), ...(g.late ? { arch: true } : {}) };
+  return validState(st) ? st : null;
+}
 async function lbImport(day, pid) {
   let g;
   try { g = await rpc(LB_FN.game, { p_cookie: lbId(), p_player: pid, p_day: day }); } catch (e) { return false; }
-  const rs = g && g.found && !g.locked ? g.rounds : null;
-  if (!S || S.day !== day || S.guesses.length || !Array.isArray(rs) || rs.length !== 5) return false;
-  if (!rs.every((r, k) => r.t == null || r.t === S.targets[k])) return false;  // not this day's places
-  const st = { v: SAVE_V, day, targets: S.targets.slice(), guesses: rs.map(lbUnround), round: 4, phase: 'done', lbSent: lbMark(), ...(g.late ? { arch: true } : {}) };
-  if (!validState(st)) return false;
+  if (!S || S.day !== day || S.guesses.length) return false;
+  const st = lbGameState(day, g, S.targets);
+  if (!st) return false;
   S = st; view = null; lbElsewhere = null;
   store.set('day.' + day, S);
   clearInput(); renderAll(); focusView(true);
@@ -2000,64 +2077,113 @@ $('#lbJoinBtn').addEventListener('click', () => {
   $('#lbJoinBtn').hidden = true; $('#lbForm').hidden = false; $('#lbWhy').hidden = false;
   $('#lbname').value = lbStore.get('name', '').trim(); $('#lbname').focus();
 });
-$('#lbForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  const nm = $('#lbname').value.replace(/\s+/g, ' ').trim().slice(0, 24);
-  if (!nm) { $('#lbNote').textContent = 'Γράψε πρώτα ένα όνομα.'; $('#lbname').focus(); return; }
+// joining, by a name or by a code from another device: the same steps for the board's box and the sign-in
+// window (`say` writes their messages, `field` gets the focus back)
+const lbCleanName = v => v.replace(/\s+/g, ' ').trim().slice(0, 24);
+async function lbRegister(nm, say, field) {
+  if (!nm) { say('Γράψε πρώτα ένα όνομα.'); field.focus(); return false; }
   // one name per player (the database refuses a name someone else has: the same person links the device by a code)
   try { await rpc('register_player', { ...lbIdentity(), p_name: nm, p_info: null }); }
   catch (err) {
-    $('#lbNote').textContent = /name taken/.test(err.message)
+    say(/name taken/.test(err.message)
       ? `Το όνομα «${nm}» το έχει ήδη κάποιος. Αν είσαι εσύ από άλλη συσκευή, πάτα «Έχω κωδικό». Αλλιώς διάλεξε άλλο όνομα.`
-      : 'Δεν έγινε τώρα. Δοκίμασε ξανά σε λίγο.';
-    $('#lbname').focus(); return;
+      : LB_LOCAL ? LB_ERR() : 'Δεν έγινε τώρα. Δοκίμασε ξανά σε λίγο.');
+    field.focus(); return false;
   }
   lbJoined(nm);
-});
-function lbJoined(nm) {
-  lbStore.set('name', nm); lbStore.set('lb.on', true);
-  $('#lbJoinBtn').hidden = false; $('#lbForm').hidden = true; $('#lbWhy').hidden = true; $('#lbCodeForm').hidden = true;
-  if ($('#myname')) $('#myname').value = nm;
-  lbKey = ''; lbRender(); lbLoad(true).then(lbSendAll);
+  return true;
 }
 // "Έχω κωδικό": the code shown on the first device makes this one the same player
-$('#lbCodeBtn').addEventListener('click', () => { $('#lbCodeForm').hidden = false; $('#lbcode').focus(); });
-$('#lbCodeForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  const code = $('#lbcode').value.replace(/\D/g, '');
-  if (code.length !== 8) { $('#lbNote').textContent = 'Ο κωδικός έχει 8 ψηφία, π.χ. 4821-7390.'; $('#lbcode').focus(); return; }
+async function lbUseCode(raw, say, field) {
+  const code = raw.replace(/\D/g, '');
+  if (code.length !== 8) { say('Ο κωδικός έχει 8 ψηφία, π.χ. 4821-7390.'); field.focus(); return false; }
   let r;
   try { r = await rpc('use_link_code', { ...lbIdentity(), p_code: code }); }
   catch (err) {
-    $('#lbNote').textContent = /bad code/.test(err.message) ? 'Ο κωδικός δεν ισχύει (λάθος ή πέρασαν τα 15 λεπτά). Πάρε νέο από την άλλη συσκευή.' : 'Δεν έγινε τώρα. Δοκίμασε ξανά σε λίγο.';
-    $('#lbcode').focus(); return;
+    say(/bad code/.test(err.message) ? 'Ο κωδικός δεν ισχύει (λάθος ή πέρασαν τα 15 λεπτά). Πάρε νέο από την άλλη συσκευή.' : LB_LOCAL ? LB_ERR() : 'Δεν έγινε τώρα. Δοκίμασε ξανά σε λίγο.');
+    field.focus(); return false;
   }
   lbAdopted = r.name; lbJoined(r.name);
   setNotice(`Αυτή η συσκευή είναι πια του χρήστη "${r.name}" στην κατάταξη: τα σκορ σου από εδώ πηγαίνουν στον ίδιο λογαριασμό.`); lbAdopted = null;
+  return true;
+}
+$('#lbForm').addEventListener('submit', e => { e.preventDefault(); lbRegister(lbCleanName($('#lbname').value), t => { $('#lbNote').textContent = t; }, $('#lbname')); });
+function lbJoined(nm) {
+  lbStore.set('name', nm); lbStore.set('lb.on', true); lbStore.set('lb.no', false);
+  $('#lbJoinBtn').hidden = false; $('#lbForm').hidden = true; $('#lbWhy').hidden = true; $('#lbCodeForm').hidden = true;
+  if ($('#myname')) $('#myname').value = nm;
+  if (gate.open) { $('#lbGateNo').checked = false; closeDlg(gate); }
+  lbKey = ''; lbRender(); lbLoad(true).then(lbSendAll);
+}
+$('#lbCodeBtn').addEventListener('click', () => { $('#lbCodeForm').hidden = false; $('#lbcode').focus(); });
+$('#lbCodeForm').addEventListener('submit', e => { e.preventDefault(); lbUseCode($('#lbcode').value, t => { $('#lbNote').textContent = t; }, $('#lbcode')); });
+/* the sign-in window (the owner, 4 Dec 2026): on each visit of a browser not on the board, until it joins or
+   ticks «Δεν θέλω να μπω στην κατάταξη» (`lb.no`, with the identity: the same in the daily and the weekly
+   game). Not in practice, not on a page opened from the disk, not over a shared result or a link to one. */
+const gate = $('#lbGate');
+const gateSay = t => { $('#lbGateNote').textContent = t || ''; };
+function lbGateShow() {
+  if (PRACTICE || LB_LOCAL || lbOn() || lbStore.get('lb.no', false) || !S || S.shared || pend) return;
+  if (document.querySelector('dialog[open]')) return;
+  $('#lbGateNameForm').hidden = true; $('#lbGateCodeForm').hidden = true; $('#lbGateNo').checked = false; gateSay('');
+  if (typeof gate.showModal === 'function') gate.showModal(); else gate.setAttribute('open', '');
+}
+$('#lbGateName').addEventListener('click', () => {
+  $('#lbGateCodeForm').hidden = true; $('#lbGateNameForm').hidden = false; gateSay('');
+  $('#lbgname').value = lbStore.get('name', '').trim(); $('#lbgname').focus();
 });
-/* «Παρέα»: every player on the board (the friend's get_history), opened like «Στατιστικά» and «Αρχείο».
+$('#lbGateCode').addEventListener('click', () => {
+  $('#lbGateNameForm').hidden = true; $('#lbGateCodeForm').hidden = false;
+  gateSay('Τον κωδικό τον παίρνεις από τη συσκευή που είναι ήδη στην κατάταξη: «Παίξε και από άλλη συσκευή».');
+  $('#lbgcode').focus();
+});
+$('#lbGateNameForm').addEventListener('submit', e => { e.preventDefault(); lbRegister(lbCleanName($('#lbgname').value), gateSay, $('#lbgname')); });
+$('#lbGateCodeForm').addEventListener('submit', e => { e.preventDefault(); lbUseCode($('#lbgcode').value, gateSay, $('#lbgcode')); });
+$('#lbGateNo').addEventListener('change', () => gateSay($('#lbGateNo').checked ? 'Δεν θα ξαναβγεί. Αν αλλάξεις γνώμη: «Μπες στην κατάταξη» κάτω από τα αποτελέσματα.' : ''));
+$('#lbGateClose').addEventListener('click', () => closeDlg(gate));
+$('#lbGateLater').addEventListener('click', () => closeDlg(gate));
+gate.addEventListener('click', e => { if (e.target === gate) closeDlg(gate); });
+gate.addEventListener('close', () => { if ($('#lbGateNo').checked && !lbOn()) lbStore.set('lb.no', true); });
+/* the leaderboard: every player on the board (the friend's get_history), opened like «Στατιστικά» and «Αρχείο».
    Wins are counted here from each player's days: first of the day among those who played it on the day
-   (archive games, `late`, neither win nor take a win away), as on the day's board. */
+   (archive games, `late`, neither win nor take a win away), as on the day's board.
+   «Δεκέμβριος | Όλα» (the owner, 4 Dec 2026): the month counts only its own days (average, days, wins). */
+const LB_MONTH = { key: '2026-12', name: 'Δεκέμβριος' };  // what after December: the owner decides
+let grpH = null, grpScope = LB_MONTH ? 'm' : 'all';
 async function openGroup() {
   const d = $('#grp');
+  $('#grpScope').hidden = true;
   $('#grpBody').innerHTML = '<p class="empty">Φόρτωση…</p>';
   if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open', '');
-  let h;
-  try { h = await rpc(LB_FN.hist, { p_cookie: lbId() }); }
-  catch (e) { $('#grpBody').innerHTML = `<p class="empty">${LB_LOCAL ? 'Η παρέα δουλεύει μόνο στη σελίδα online.' : 'Η παρέα δεν φορτώνει τώρα. Δοκίμασε ξανά αργότερα.'}</p>`; return; }
-  const ps = (h && h.players || []).filter(p => p.games > 0);
-  if (!ps.length) { $('#grpBody').innerHTML = '<p class="empty">Κανείς στην κατάταξη ακόμα.</p>'; return; }
+  try { grpH = await rpc(LB_FN.hist, { p_cookie: lbId() }); }
+  catch (e) { grpH = null; $('#grpBody').innerHTML = `<p class="empty">${LB_ERR()}</p>`; return; }
+  renderGroup();
+}
+function renderGroup() {
+  const month = !!LB_MONTH && grpScope === 'm';
+  if (LB_MONTH) {
+    $('#grpScope').hidden = false; $('#grpMonth').textContent = LB_MONTH.name;
+    for (const b of $('#grpScope').children) b.setAttribute('aria-pressed', String(b.dataset.v === grpScope));
+  }
+  let ps = (grpH && grpH.players || []).map(p => ({ ...p, days: p.days || [] }));
+  if (month) ps = ps.map(p => {
+    const days = p.days.filter(x => String(x.day).startsWith(LB_MONTH.key));
+    return { ...p, days, games: days.length, avg: days.length ? Math.round(days.reduce((a, x) => a + x.total, 0) / days.length) : 0 };
+  });
+  ps = ps.filter(p => p.games > 0);
+  if (!ps.length) { $('#grpBody').innerHTML = `<p class="empty">${month ? 'Κανείς δεν έχει παίξει ακόμα αυτόν τον μήνα.' : 'Κανείς στην κατάταξη ακόμα.'}</p>`; return; }
   const best = {};
-  for (const p of ps) for (const x of p.days || []) if (!x.late) best[x.day] = Math.max(best[x.day] ?? -1, x.total);
-  for (const p of ps) p.w = (p.days || []).filter(x => !x.late && x.total === best[x.day]).length;
+  for (const p of ps) for (const x of p.days) if (!x.late) best[x.day] = Math.max(best[x.day] ?? -1, x.total);
+  for (const p of ps) p.w = p.days.filter(x => !x.late && x.total === best[x.day]).length;
   ps.sort((a, b) => b.avg - a.avg || b.games - a.games);
   const LB_MIN = 2;  // a place by average from this many days on (the owner: 2 in the daily games)
   const main = ps.filter(p => p.games >= LB_MIN), few = ps.filter(p => p.games < LB_MIN);
   const row = (p, i) => `<li${p.me ? ' class="me"' : ''}><details><summary class="prow"><span>${i == null ? '–' : i + 1 + '.'}</span><span class="pn">${esc(p.name)}<small>${p.games} ${p.games === 1 ? 'μέρα' : 'μέρες'}</small></span><span class="v">${nf.format(p.avg)}</span><span class="w">${p.w ? '🏆 ' + p.w : '·'}</span></summary>`
-    + `<ol class="pdays">${(p.days || []).map(x => `<li><button type="button" data-p="${esc(p.pid)}" data-day="${esc(x.day)}" data-me="${p.me ? 1 : ''}"><span>#${dayNum(x.day)} · ${esc(archShortFmt.format(keyDate(x.day)))}${x.late ? ' · αρχείο' : ''}${p.me || lbMineDone(x.day) ? '' : ' <span class="lk">· 🔒 δεν την έπαιξες</span>'}</span><span>${nf.format(x.total)}</span></button></li>`).join('')}</ol></details></li>`;
+    + `<ol class="pdays">${p.days.map(x => `<li><button type="button" data-p="${esc(p.pid)}" data-day="${esc(x.day)}" data-me="${p.me ? 1 : ''}"><span>#${dayNum(x.day)} · ${esc(archShortFmt.format(keyDate(x.day)))}${x.late ? ' · αρχείο' : ''}${p.me || lbMineDone(x.day) ? '' : ' <span class="lk">· 🔒 δεν την έπαιξες</span>'}</span><span>${nf.format(x.total)}</span></button></li>`).join('')}</ol></details></li>`;
   $('#grpBody').innerHTML = `<ol class="grp"><li class="sep hd"><div class="prow"><span></span><span></span><span>μέσος όρος</span><span>νίκες</span></div></li>${main.map((p, i) => row(p, i)).join('')}`
     + (few.length ? `<li class="sep">Κάτω από ${LB_MIN} μέρες παίχτηκαν, ανεπαρκή στατιστικά</li>${few.map(p => row(p, null)).join('')}` : '') + '</ol>';
 }
+$('#grpScope').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (!b || !grpH) return; grpScope = b.dataset.v; renderGroup(); });
 $('#grpBtn').addEventListener('click', openGroup);
 if (PRACTICE) $('#grpBtn').hidden = true;
 $('#grpClose').addEventListener('click', () => closeDlg($('#grp')));
@@ -2118,7 +2244,7 @@ $('#lbSyncBtn').addEventListener('click', async () => {
 $('#lbLeave').addEventListener('click', async () => {
   if (!confirm('Να βγεις από την κατάταξη;\n\nΘα σβηστούν από την κατάταξη το όνομα και όλα τα σκορ σου. Τα παιχνίδια και τα στατιστικά σου σε αυτή τη συσκευή μένουν.')) return;
   try { await rpc('delete_me', { p_cookie: lbId(), p_fp: lbStore.get('lb.key', '') }); } catch (err) { $('#lbNote').textContent = 'Δεν έγινε τώρα. Δοκίμασε ξανά σε λίγο.'; return; }
-  lbStore.set('lb.on', false); lbStore.set('lb.id', ''); lbStore.set('lb.key', '');
+  lbStore.set('lb.on', false); lbStore.set('lb.id', ''); lbStore.set('lb.key', ''); lbStore.set('lb.no', true);
   lbKey = ''; lbRender(); lbLoad(true);
 });
 
@@ -2130,6 +2256,7 @@ function start(data) {
   else route(false);
 /*LB*/
   if (!PRACTICE) setTimeout(lbSendAll, 1500);  // after the day's own board has loaded
+  lbGateShow();
 /*/LB*/
 }
 window.claude?.hot?.snapshot?.(() => ({ S }));
