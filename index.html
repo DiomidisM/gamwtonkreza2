@@ -33,6 +33,8 @@
   --good: #3eab5e;
   --mid: #e7c03a;
   --bad: #c83a35;
+  --blue: #3a74c8;
+  --blk: #1b1b1b;
   --band-bg: #ff6b6b;   /* the counter boxes, as in the original "Πάρε 5" */
   --band-fg: #ffffff;
   --shadow: rgba(19, 17, 15, .14);
@@ -199,11 +201,14 @@ a:hover { text-decoration-style: solid; }
 .pips { display: flex; gap: 5px; }
 .pip { width: 38px; height: 26px; border: 1.5px dashed var(--border); display: grid; place-items: center; font: 600 11px var(--mono); font-variant-numeric: tabular-nums; color: var(--dot-ring); }
 .pip.cur { border: 2px solid var(--foreground); }
-.pip.good, .pip.mid, .pip.bad { border: 1.5px solid var(--foreground); }
-.pip.good { background: var(--good); } .pip.mid { background: var(--mid); } .pip.bad { background: var(--bad); color: var(--card); }
+.pip.good, .pip.blue, .pip.mid, .pip.bad, .pip.blk { border: 1.5px solid var(--foreground); }
+.pip.good { background: var(--good); } .pip.blue { background: var(--blue); color: var(--card); } .pip.mid { background: var(--mid); } .pip.bad { background: var(--bad); color: var(--card); } .pip.blk { background: var(--blk); color: var(--card); }
 /* after the game the pips are buttons: each opens its round's card again */
 button.pip { padding: 0; border-radius: 0; font: 600 11px var(--mono); font-variant-numeric: tabular-nums; color: var(--dot-ring); transition: transform .12s; }
-button.pip.bad { color: var(--card); }
+button.pip.bad, button.pip.blue, button.pip.blk { color: var(--card); }
+/* 🎯 for a round of 1000 on the place itself, everywhere (the owner, 6 Dec 2026): pips, rounds lists, squares */
+.pip.hit { border: 1.5px solid var(--foreground); background: var(--good); }
+.pip.hit, button.pip.hit { font-size: 0; } .pip.hit::before { content: '🎯'; font-size: 15px; line-height: 1; }
 button.pip:hover { transform: translateY(-2px); box-shadow: 0 2px 0 var(--foreground); }
 .pip.sel { transform: translateY(-3px); box-shadow: 0 3px 0 var(--foreground); outline: 2px solid var(--foreground); outline-offset: 1px; }
 .total { font: 800 26px/1 var(--body); letter-spacing: -.03em; white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -253,7 +258,8 @@ button.pip:hover { transform: translateY(-2px); box-shadow: 0 2px 0 var(--foregr
 .stats dd small { font: 500 13px var(--mono); letter-spacing: 0; color: var(--muted-foreground); margin-left: 4px; }
 .stats .sub { display: block; margin-top: 5px; font: 400 12.5px/1.3 var(--body); letter-spacing: 0; color: var(--muted-foreground); white-space: normal; }
 .tone { display: inline-block; width: .5em; height: .5em; margin-right: .25em; vertical-align: .12em; border: 1.5px solid var(--foreground); }
-.tone.good { background: var(--good); } .tone.mid { background: var(--mid); } .tone.bad { background: var(--bad); }
+.tone.hit { width: auto; height: auto; border: 0; vertical-align: baseline; } .tone.hit::before { content: '🎯'; font-size: .9em; }
+.tone.good { background: var(--good); } .tone.blue { background: var(--blue); } .tone.mid { background: var(--mid); } .tone.bad { background: var(--bad); } .tone.blk { background: var(--blk); }
 .yours { margin: 12px 0 0; }
 .final { display: flex; align-items: baseline; gap: 4px; }
 .final .big { font: 800 64px/1 var(--body); letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
@@ -358,7 +364,8 @@ a.secondary { display: inline-flex; align-items: center; text-decoration: none; 
 .past .pt { font: 600 14px var(--mono); font-variant-numeric: tabular-nums; }
 .sq { display: inline-flex; gap: 3px; }
 .sq i { width: 11px; height: 11px; border: 1.5px solid var(--foreground); }
-.sq i.good { background: var(--good); } .sq i.mid { background: var(--mid); } .sq i.bad { background: var(--bad); }
+.sq i.hit { border: 0; display: grid; place-items: center; font-style: normal; } .sq i.hit::before { content: '🎯'; font-size: 11px; line-height: 1; }
+.sq i.good { background: var(--good); } .sq i.blue { background: var(--blue); } .sq i.mid { background: var(--mid); } .sq i.bad { background: var(--bad); } .sq i.blk { background: var(--blk); }
 .past .rounds { margin: 0 0 10px; }
 .past .rounds li:last-child { border-bottom: 0; }
 .empty { margin: 0; padding: 14px; border: 2px dashed var(--border); color: var(--muted-foreground); }
@@ -378,6 +385,7 @@ a.secondary { display: inline-flex; align-items: center; text-decoration: none; 
 .days .today { font-weight: 400; color: var(--muted-foreground); }
 @media (max-width: 520px) { .days .dl, .days .muted { display: none; } .days .ds { display: inline; } .days button { gap: 10px; } }
 .days li.cur button { box-shadow: inset 4px 0 0 var(--foreground); }
+.days li.mline { border-bottom: 3px solid var(--foreground); }  /* MONTH_LINES: the month starts above it */
 /* sharing the exact answers: a tick box under the copy buttons, and the name it is shared under */
 .sharelink { margin-top: 14px; display: grid; gap: 8px; }
 .sharelink label.tick { display: flex; align-items: flex-start; gap: 8px; font-size: 13.5px; cursor: pointer; }
@@ -401,7 +409,8 @@ a.secondary { display: inline-flex; align-items: center; text-decoration: none; 
 .lb li.viewing { border: 2px solid var(--foreground); background: var(--muted); box-shadow: inset 5px 0 0 var(--foreground); font-weight: 700; }
 .lb li.late:not(.me):not(.viewing) { background: transparent; border-style: dashed; color: var(--muted-foreground); }
 .lb li.late .pos { color: var(--muted-foreground); }
-.lb .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lb .t { grid-column: 4; } .lb .sq { grid-column: 3; }  /* fixed, so an open name can go to the row below */
+.lb .nm.open { grid-row: 2; grid-column: 1 / -1; }
 .lb .nm small { margin-left: 6px; font: 500 11px var(--mono); color: var(--muted-foreground); }
 .lb .t { font: 600 14px var(--mono); font-variant-numeric: tabular-nums; min-width: 3.4em; text-align: right; }
 .lb .sq i { width: 10px; height: 10px; }
@@ -432,7 +441,19 @@ a.secondary { display: inline-flex; align-items: center; text-decoration: none; 
 .grp summary.prow::-webkit-details-marker { display: none; }
 .grp summary.prow:hover { background: var(--muted); }
 .grp li.me > details > summary.prow { background: var(--accent-neon); font-weight: 600; }
-.grp .pn { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* a long name (up to 24 letters), on every board (the owner, 5-6 Dec 2026): as much as fits on one line, then red
+   dots; a tap on the dots (a wide tap area) shows the whole name on the whole row below, and does nothing else */
+.cutn { display: flex; align-items: baseline; min-width: 0; }
+.cutn > .pt { min-width: 0; overflow: hidden; white-space: nowrap; }
+.cutn > small { flex: none; }
+.cutn > .more { display: none; flex: none; position: relative; margin-left: 4px; padding: 0 6px; border-radius: 4px; background: #ffdede; color: #d40000; font: 900 14px/1.25 var(--mono); letter-spacing: .5px; cursor: pointer; }
+.cutn > .more::after { content: ''; position: absolute; inset: -10px -8px; }  /* the tap area, wider than the dots */
+.cutn.cut > .more { display: inline-block; }
+.cutn.open > .pt { white-space: normal; overflow-wrap: break-word; }
+.cutn.open > .more { display: none; }
+.grp .pn { min-width: 0; }
+.grp .prow .v { grid-column: 3; } .grp .prow .w { grid-column: 4; }
+.grp .prow .pn.open { grid-row: 2; grid-column: 1 / -1; }
 .grp .pn small, .grp .hd span { font: 500 11px var(--mono); color: var(--muted-foreground); }
 .grp .pn small { margin-left: 6px; }
 .grp .v { font: 700 14px var(--mono); font-variant-numeric: tabular-nums; min-width: 4.2em; text-align: right; }
@@ -448,7 +469,33 @@ a.secondary { display: inline-flex; align-items: center; text-decoration: none; 
 .grpscope { display: inline-flex; justify-self: start; border: 1.5px solid var(--foreground); }
 .grpscope[hidden] { display: none; }
 .grpscope button { background: var(--card); color: var(--foreground); border: 0; border-left: 1px solid var(--border); padding: 7px 14px; font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
-.grpscope button:first-child { border-left: 0; }
+.grpscope button:first-child, .grpscope button[hidden] + button { border-left: 0; }
+/* «Ιστορικό νικητών»: every day, newest first, with its winner(s); one grid for the whole list so the columns line up */
+.grp.wins { display: grid; grid-template-columns: max-content minmax(4.5em, 1fr) auto auto; border-top: 0; }  /* the line goes under the headers */
+.grp.wins.np { grid-template-columns: max-content minmax(4.5em, 1fr) auto; }  /* no «Τέλεια» column */
+.grp.wins > li, .grp.wins > li > button { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
+.grp.wins > li > button, .grp.wins > li.nw, .grp.wins > li.hd { column-gap: 14px; align-items: baseline; padding: 8px 6px; background: none; border: 0; font: 500 13px var(--mono); text-align: left; color: var(--foreground); }
+.grp.wins > li.hd { padding: 0 6px 4px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted-foreground); }
+.grp.wins .sc, .grp.wins .pf { text-align: right; }
+.grp.wins .sc { grid-column: 3; } .grp.wins .pf { grid-column: 4; }  /* fixed, so an open name can go to the row below */
+.grp.wins > li.mline { border-bottom: 3px solid var(--foreground); }
+.grp.wins > li > button:hover { background: var(--accent-neon); }
+.grp.wins > li.nw { color: var(--muted-foreground); }
+.grp.wins .pn { font: 600 14px var(--body); }
+.grp.wins .pn.open { grid-row: 2; grid-column: 1 / -1; padding-top: 4px; }  /* the whole name, on the whole row below */
+.grp.wins > li.me .pn { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.grp.wins .lk { color: var(--muted-foreground); }
+.grp.wins > li > .gmsg { grid-column: 1 / -1; margin: 0 0 10px 6px; }
+@media (max-width: 520px) {  /* phones: no weekday in «Ιστορικό νικητών» ("#23 · 2 Δεκ"), tighter, so the names show */
+  #grp .dlg { padding-left: 14px; padding-right: 14px; }  /* room for a long name */
+  .grpscope button { padding: 7px 9px; letter-spacing: .04em; }
+  .grp.wins > li > button, .grp.wins > li.nw, .grp.wins > li.hd { column-gap: 6px; padding-left: 4px; padding-right: 4px; font-size: 12px; }
+  .grp.wins .pn { font-size: 13px; }
+  .grp.wins > li.hd { font-size: 10.5px; letter-spacing: .04em; }
+  .grp.wins .wd, .grp.wins .dn { display: none; }  /* no weekday, no day number: "4 Δεκ" */
+  .grp.wins > li > button, .grp.wins > li.hd { padding-right: 1px; }  /* the numbers closer to the edge */
+  .grp.wins .pf { font-size: 11px; padding-left: 4px; }
+}
 .grpscope button[aria-pressed="true"] { background: var(--foreground); color: var(--card); }
 .grpscope button:hover:not([aria-pressed="true"]) { background: var(--accent-neon); }
 /* the sign-in window: on each visit, until the player joins or says no for good */
@@ -594,7 +641,7 @@ a.secondary { display: inline-flex; align-items: center; text-decoration: none; 
       <ol class="rounds" id="rounds"></ol>
       <p class="credits">Κάθε μέρα το παιχνίδι ανανεώνεται με 5 καινούργια μέρη. Το σημάδι πέφτει σε πόλεις και χωριά με 100+ κατοίκους, εκτός από κεντρικά προάστια. Δεδομένα: Wikidata, Natural Earth, geoBoundaries, OpenStreetMap.</p>
     </section>
-    <p class="ver pad" id="ver">v1.2.2</p>
+    <p class="ver pad" id="ver">v1.3.0 · 6/12/26</p>
   </div>
 
   <section class="chart" id="chart" aria-label="Χάρτης">
@@ -636,7 +683,7 @@ a.secondary { display: inline-flex; align-items: center; text-decoration: none; 
 <dialog id="grp" lang="el" aria-labelledby="grpTitle">
   <div class="dlg">
     <div class="dlg-head"><h2 id="grpTitle">Leaderboard</h2><button type="button" class="dlg-close" id="grpClose" aria-label="Κλείσιμο"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-    <div class="grpscope" id="grpScope" role="group" aria-label="Ποιες μέρες μετράνε" hidden><button type="button" data-v="m" id="grpMonth"></button><button type="button" data-v="all">Όλα</button></div>
+    <div class="grpscope" id="grpScope" role="group" aria-label="Ποιες μέρες μετράνε" hidden><button type="button" data-v="m" id="grpMonth"></button><button type="button" data-v="all">Όλα</button><button type="button" data-v="wins">Ιστορικό νικητών</button></div>
     <div id="grpBody"></div>
     <p class="note">Όλοι όσοι είναι στην κατάταξη. Μέσος όρος από τα παιχνίδια που διαλέγεις πάνω: του μήνα ή όλα. Νίκη: πρώτος της μέρας ανάμεσα σε όσους την έπαιξαν την ίδια μέρα. Πάτα ένα όνομα για τις μέρες του/της, και μια μέρα για τις απαντήσεις στον χάρτη.</p>
   </div>
@@ -764,7 +811,10 @@ function km(a, b) {
 // 5 km ≈ 979, 25 km ≈ 905, 50 km ≈ 816, 200 km ≈ 348, 300 km ≈ 93, 350 km and beyond = 0
 const ZERO_KM = 350, CURVE_A = 0.954924, CURVE_B = 1.196671;
 const points = d => d < 0.5 ? 1000 : d >= ZERO_KM ? 0 : Math.round(1000 * (1 - (d / ZERO_KM) ** CURVE_A) ** CURVE_B);
-const tone = p => p >= 800 ? 'good' : p >= 400 ? 'mid' : 'bad';
+// the colours (the owner, 5-6 Dec 2026): the place itself 🎯 ('hit'), 950+ green, 800+ blue, 600+ yellow, 200+ red, below
+// 200 black; and 1000 points that are NOT the place itself (a place under 0.5 km away) black too, on purpose: so near, and yet
+// (the day's board has points only: a 1000 there is 🎯)
+const tone = (p, d) => p >= 1000 && d > 0 ? 'blk' : p >= 1000 ? 'hit' : p >= 950 ? 'good' : p >= 800 ? 'blue' : p >= 600 ? 'mid' : p >= 200 ? 'bad' : 'blk';
 const fmtKm = d => d === 0 ? '0 χλμ' : d < 10 ? `${d.toLocaleString('el-GR', { maximumFractionDigits: d < 1 ? 2 : 1 })} χλμ` : `${nf.format(Math.round(d))} χλμ`;
 
 /* ---------- the day, in Greek time ---------- */
@@ -916,8 +966,8 @@ function renderAll() {
   const sk = shown();
   $('#pips').innerHTML = [0, 1, 2, 3, 4].map(k => {
     const g = S.guesses[k];
-    if (g && S.phase === 'done') return `<button type="button" class="pip ${tone(g.pts)}${k === view ? ' sel' : ''}" data-k="${k}" aria-pressed="${k === view}" title="Γύρος ${k + 1}: ${g.pts} βαθμοί">${g.pts}</button>`;
-    if (g) return `<span class="pip ${tone(g.pts)}" title="Γύρος ${k + 1}: ${g.pts} βαθμοί">${g.pts}</span>`;
+    if (g && S.phase === 'done') return `<button type="button" class="pip ${tone(g.pts, g.d)}${k === view ? ' sel' : ''}" data-k="${k}" aria-pressed="${k === view}" title="Γύρος ${k + 1}: ${g.pts} βαθμοί">${g.pts}</button>`;
+    if (g) return `<span class="pip ${tone(g.pts, g.d)}" title="Γύρος ${k + 1}: ${g.pts} βαθμοί">${g.pts}</span>`;
     return `<span class="pip${k === S.round && S.phase === 'play' ? ' cur' : ''}" title="Γύρος ${k + 1}"></span>`;
   }).join('');
   $('#total').textContent = nf.format(total());
@@ -941,7 +991,7 @@ function renderAll() {
     $('#rplace').innerHTML = `${esc(t.name)} <span class="reg">${esc(t.reg)}</span>`;
     $('#rmeta').innerHTML = `${nf.format(t.pop)} κάτοικοι · <a href="https://www.wikidata.org/wiki/Special:GoToLinkedPage/elwiki/Q${t.qid}" target="_blank" rel="noopener">Δες το στη Βικιπαίδεια ↗</a>`;
     $('#rdist').textContent = fmtKm(g.d);
-    $('#rpts').innerHTML = `<span class="tone ${tone(g.pts)}"></span>${nf.format(g.pts)}<small>/1000</small>`;
+    $('#rpts').innerHTML = `<span class="tone ${tone(g.pts, g.d)}"></span>${nf.format(g.pts)}<small>/1000</small>`;
     $('#ryours').innerHTML = g.q === t.qid
       ? (you ? '<b>Το πέτυχες ΑΚΡΙΒΩΣ!</b>' : '<b>Το πέτυχε ΑΚΡΙΒΩΣ!</b>')
       : `${you ? 'Η απάντησή σου' : 'Η απάντηση'}: <b>${esc(gp.name)}</b> <span class="reg">${esc(gp.reg)}</span>`;
@@ -995,7 +1045,7 @@ function renderAll() {
     const tk = target(k), gp = BYQ.get(g.q);
     const sub = g.q === tk.qid ? 'Bingo!' : `${S.shared ? 'έβαλε' : 'έβαλες'}: ${esc(gp.name)} (${esc(gp.reg)}) · ${fmtKm(g.d)}`;
     const pick = S.phase === 'done' ? ` class="pick${k === view ? ' sel' : ''}" data-k="${k}"` : '';
-    return `<li${pick}><span class="n">${k + 1}</span><span><b>${esc(tk.name)}</b> <span class="reg">${esc(tk.reg)}</span><small>${sub}</small></span><span class="p"><span class="tone ${tone(g.pts)}"></span>${g.pts}</span></li>`;
+    return `<li${pick}><span class="n">${k + 1}</span><span><b>${esc(tk.name)}</b> <span class="reg">${esc(tk.reg)}</span><small>${sub}</small></span><span class="p"><span class="tone ${tone(g.pts, g.d)}"></span>${g.pts}</span></li>`;
   }).join('');
   chart.classList.toggle('pref-on', S.phase === 'done'); // prefecture borders and lakes only after all five rounds
   renderMarks(); renderExtras();/*lb*/ lbSync(); placeSw();/*/lb*/
@@ -1075,7 +1125,7 @@ function renderStats() {
   for (const g of games) g.guesses.forEach((x, k) => {
     if (x.pts === 1000) perfect++;
     dsum += x.d;
-    if (tone(x.pts) === 'good') green++;
+    if (x.pts >= 900) green++;
     if (!close || x.d < close.d) close = { d: x.d, name: BYQ.get(g.targets[k]).name, day: g.day };
   });
   const avg = Math.round(sums.reduce((a, b) => a + b, 0) / sums.length);
@@ -1085,13 +1135,13 @@ function renderStats() {
     const rows = g.guesses.map((x, k) => {
       const t = BYQ.get(g.targets[k]), gp = BYQ.get(x.q);
       const sub = x.q === t.qid ? 'Bingo!' : `έβαλες: ${esc(gp.name)} (${esc(gp.reg)}) · ${fmtKm(x.d)}`;
-      return `<li><span class="n">${k + 1}</span><span><b>${esc(t.name)}</b> <span class="reg">${esc(t.reg)}</span><small>${sub}</small></span><span class="p"><span class="tone ${tone(x.pts)}"></span>${x.pts}</span></li>`;
+      return `<li><span class="n">${k + 1}</span><span><b>${esc(t.name)}</b> <span class="reg">${esc(t.reg)}</span><small>${sub}</small></span><span class="p"><span class="tone ${tone(x.pts, x.d)}"></span>${x.pts}</span></li>`;
     }).join('');
-    return `<li><details><summary><span class="pd">${esc(longFmt.format(keyDate(g.day)))}</span><span class="sq">${g.guesses.map(x => `<i class="${tone(x.pts)}"></i>`).join('')}</span><span class="pt">${nf.format(sums[i])}</span></summary><ol class="rounds">${rows}</ol></details></li>`;
+    return `<li><details><summary><span class="pd">${esc(longFmt.format(keyDate(g.day)))}</span><span class="sq">${g.guesses.map(x => `<i class="${tone(x.pts, x.d)}"></i>`).join('')}</span><span class="pt">${nf.format(sums[i])}</span></summary><ol class="rounds">${rows}</ol></details></li>`;
   }).join('');
   body.innerHTML = `<div class="dlg" style="padding:0">
     <dl class="tiles">${tile('Παιχνίδια', nf.format(games.length))}${tile('Μέσος όρος', nf.format(avg))}${tile('Καλύτερο', nf.format(best))}${tile('Σερί', cur, `μέγιστο ${maxRun}`)}</dl>
-    <dl class="stats"><div><dt>Τέλειοι γύροι</dt><dd>${perfect}<small>συνολικά</small></dd></div><div><dt>Καλύτερη μαντεψιά</dt><dd>${fmtKm(close.d)}<span class="sub">${esc(close.name)}, ${esc(shortFmt.format(keyDate(close.day)))}</span></dd></div><div><dt>Μέση απόσταση</dt><dd>${fmtKm(dsum / (games.length * 5))}<span class="sub">σε όλους τους γύρους</span></dd></div><div><dt>Πράσινοι (πετυχημένοι) γύροι</dt><dd>${Math.round(100 * green / (games.length * 5))}<small>%</small><span class="sub">800+ βαθμοί</span></dd></div></dl>
+    <dl class="stats"><div><dt>Τέλειοι γύροι</dt><dd>${perfect}<small>συνολικά</small></dd></div><div><dt>Καλύτερη μαντεψιά</dt><dd>${fmtKm(close.d)}<span class="sub">${esc(close.name)}, ${esc(shortFmt.format(keyDate(close.day)))}</span></dd></div><div><dt>Μέση απόσταση</dt><dd>${fmtKm(dsum / (games.length * 5))}<span class="sub">σε όλους τους γύρους</span></dd></div><div><dt>Καλοί γύροι</dt><dd>${Math.round(100 * green / (games.length * 5))}<small>%</small><span class="sub">900+ βαθμοί</span></dd></div></dl>
     <div><p class="eyebrow">Προηγούμενες μέρες</p><ol class="past">${past}</ol></div>
   </div>`;
 }
@@ -1110,6 +1160,9 @@ $('#stats').addEventListener('click', e => { if (e.target.id === 'stats' && e.ta
    one you played shows its results. Days to come never open. */
 const archShortFmt = new Intl.DateTimeFormat('el-GR', { timeZone: ATH, weekday: 'short', day: 'numeric', month: 'short' });
 const keyOfNum = n => dayShift(new Date(LAUNCH_DAY).toISOString().slice(0, 10), n - 1);
+// a thick black line in the archive (and in the leaderboard's «Ιστορικό νικητών») just before each of these days:
+// the friends' league is December 2026 (the owner, 5 Dec 2026; a line at every month: the owner decides later)
+const MONTH_LINES = ['2026-12-01', '2027-01-01'];
 function renderArch() {
   const today = todayKey(), last = dayNum(today);
   const rows = [];
@@ -1119,10 +1172,11 @@ function renderArch() {
     const sum = ok ? g.guesses.reduce((a, x) => a + x.pts, 0) : 0;
     const label = `<span><span class="dn">#${n}</span><span class="pd"><span class="dl">${esc(longFmt.format(keyDate(key)))}</span><span class="ds">${esc(archShortFmt.format(keyDate(key)))}</span>${n === last ? ' <span class="today">(Σήμερα)</span>' : ''}</span>${ok && g.arch && g.phase === 'done' ? '<span class="atag">αρχείο</span>' : ''}</span>`;
     let right;
-    if (ok && g.phase === 'done') right = `<span class="sq">${g.guesses.map(x => `<i class="${tone(x.pts)}"></i>`).join('')}</span><span class="pt">${nf.format(sum)}</span>`;
+    if (ok && g.phase === 'done') right = `<span class="sq">${g.guesses.map(x => `<i class="${tone(x.pts, x.d)}"></i>`).join('')}</span><span class="pt">${nf.format(sum)}</span>`;
     else if (ok && g.guesses.length) right = `<span class="muted">${g.guesses.length}/5 γύροι</span><span class="go">Συνέχεια →</span>`;
     else right = `<span class="muted">Δεν το έπαιξες</span><span class="go">Παίξε →</span>`;
-    rows.push(`<li${S && S.day === key ? ' class="cur"' : ''}><button type="button" data-day="${key}">${label}${right}</button></li>`);
+    const cls = [S && S.day === key ? 'cur' : '', MONTH_LINES.includes(key) ? 'mline' : ''].filter(Boolean).join(' ');
+    rows.push(`<li${cls ? ` class="${cls}"` : ''}><button type="button" data-day="${key}">${label}${right}</button></li>`);
   }
   $('#archBody').innerHTML = rows.join('');
 }
@@ -1187,6 +1241,10 @@ let here = null;
 function route(animate) {/*lb*/ lbAdopt();/*/lb*/ routeTo(animate); here = location.hash;/*lb*/ lbAfterAdopt();/*/lb*/ }
 function routeTo(animate) {
   setNotice('');
+/*LB*/
+  const gm = PRACTICE ? null : /^#g(\d{1,12})$/.exec(location.hash);  // the short link: a game's number on the board
+  if (gm) return lbOpenNo(gm[1], animate);
+/*/LB*/
   const L = PRACTICE ? null : parseShare(location.hash);
   if (L) {
     const mine = store.get('day.' + L.day, null);
@@ -1299,10 +1357,10 @@ function copyResult(done = 'Αντιγράφηκε!') {
     renderName(true); $('#myname').focus();
     return;
   }
-  const sq = { good: '🟩', mid: '🟨', bad: '🟥' };
+  const sq = { hit: '🎯', good: '🟩', blue: '🟦', mid: '🟨', bad: '🟥', blk: '⬛' };
   const sum = total();
-  // one line per round: colour, distance (🎯 for the exact place), points
-  const rows = S.guesses.map((g, k) => `${sq[tone(g.pts)]} ${g.q === S.targets[k] ? '🎯' : fmtKm(g.d)} · ${g.pts}`);
+  // one line per round: colour (🎯 for the place itself, no distance then), distance, points
+  const rows = S.guesses.map((g, k) => `${sq[tone(g.pts, g.d)]} ${g.q === S.targets[k] ? '' : fmtKm(g.d) + ' '}· ${g.pts}`);
   const avgD = S.guesses.reduce((a, g) => a + g.d, 0) / S.guesses.length;
   const p = parts(shareDateFmt, keyDate(S.day));
   const text = [
@@ -1311,7 +1369,7 @@ function copyResult(done = 'Αντιγράφηκε!') {
     ...rows,
     `      Μέση: ${fmtKm(avgD)}`,
     '',
-    $('#shareAns').checked && !PRACTICE ? shareLink() : SITE,
+    $('#shareAns').checked && !PRACTICE ? /*lb*/lbNoLink() || /*/lb*/shareLink() : SITE,
   ].join('\n');
   const fallback = () => {
     const ta = $('#sharetext'); ta.hidden = false; ta.value = text; ta.focus(); ta.select();
@@ -1945,7 +2003,7 @@ const NIL = '00000000-0000-4000-8000-000000000000';
 // what differs in the weekly game (make_weekly.py changes these lines): its database functions (wk_*, its
 // own tables), its rounds (clicks), its share address; the identity and name stay gamwtonkreza2's (lbStore),
 // so a player joins once and is the same player on both boards
-const LB_FN = { submit: 'submit_score', day: 'get_day', game: 'get_game', hist: 'get_history' };
+const LB_FN = { submit: 'submit_score', day: 'get_day', game: 'get_game', hist: 'get_history', no: 'get_game_no' };
 const lbStore = store;
 const lbRounds = g => g.guesses.map((x, k) => ({ q: x.q, t: g.targets[k], d: x.d, pts: x.pts }));
 const lbUnround = r => ({ q: r.q, d: r.d, pts: r.pts });  // a round from the board back into a saved guess
@@ -1953,6 +2011,30 @@ function lbShareHash(day, g) {  // a player's game from the board -> the address
   const qs = (g.rounds || []).map(r => r.q);
   if (qs.length !== 5 || !qs.every(q => BYQ.has(q))) return null;
   return '#' + dayNum(day) + (g.late ? 'a' : '') + '-' + qs.map(q => q.toString(36)).join('.') + '-' + linkName(g.name || 'Φίλος');
+}
+// the short share link (the owner, 5 Dec 2026): SITE#g<number>, the number of this game on the board (`no`, given
+// by get_day for your own row only). Only when the board holds this very game (same total); else the long link.
+function lbNoLink() {
+  const me = lbOn() && S && !S.shared && LB && LB.day === S.day && LB.data ? LB.data.rows.find(r => r.me) : null;
+  return me && /^\d+$/.test(String(me.no ?? '')) && me.total === total() ? SITE + '#g' + me.no : '';
+}
+// opening #g<number>: the game comes from the board (get_game_no) and is shown by its long address, exactly as a
+// long link would show it (not played that day here: the day opens to be played first, the link waits)
+async function lbOpenNo(no, animate) {
+  if (!S) loadDay(todayKey(), animate);  // something on screen meanwhile
+  const at = location.hash;
+  let g = null;
+  try { g = await rpc(LB_FN.no, { p_no: +no }); } catch (e) { /* below */ }
+  if (location.hash !== at) return;  // something else was opened meanwhile
+  const hash = g && g.found ? lbShareHash(g.day, g) : null;
+  if (!hash) {
+    history.replaceState(null, '', plainUrl()); here = location.hash;
+    loadDay(todayKey(), animate);
+    return setNotice(LB_LOCAL ? 'Αυτός ο σύνδεσμος ανοίγει μόνο στη σελίδα online. Αυτό είναι το σημερινό παιχνίδι.' : 'Αυτός ο σύνδεσμος δεν άνοιξε (ή δεν φορτώνει τώρα η κατάταξη). Αυτό είναι το σημερινό παιχνίδι.');
+  }
+  lbViewing = g.pid || null;
+  history.replaceState(null, '', hash);
+  route(animate);
 }
 const rndHex = n => [...crypto.getRandomValues(new Uint8Array(n))].map(b => b.toString(16).padStart(2, '0')).join('');
 const uuid4 = () => { const h = rndHex(16); return `${h.slice(0, 8)}-${h.slice(8, 12)}-4${h.slice(13, 16)}-${'89ab'[parseInt(h[16], 16) & 3]}${h.slice(17, 20)}-${h.slice(20, 32)}`; };
@@ -2130,8 +2212,9 @@ function lbRender() {
   $('#lbList').innerHTML = b.rows.length ? b.rows.map(r => {
     const cls = [r.me ? 'me' : r.pid === lbViewing ? 'viewing' : '', r.late ? 'late' : ''].filter(Boolean).join(' ');
     const tip = r.me ? (S.shared ? 'Πίσω στα δικά σου' : 'Εσύ') : 'Δες τις απαντήσεις του/της στον χάρτη';
-    return `<li${cls ? ` class="${cls}"` : ''} data-pid="${esc(r.pid)}" tabindex="0" role="button" title="${tip}"><span class="pos">${r.pos ? r.pos + '.' : '–'}</span><span class="nm">${esc(r.name)}${r.late ? '<small>αρχείο</small>' : ''}</span>${sq(r.pts)}<span class="t">${nf.format(r.total)}</span></li>`;
+    return `<li${cls ? ` class="${cls}"` : ''} data-pid="${esc(r.pid)}" tabindex="0" role="button" title="${tip}"><span class="pos">${r.pos ? r.pos + '.' : '–'}</span><span class="nm cutn">${cutName(r.name)}${r.late ? '<small>αρχείο</small>' : ''}</span>${sq(r.pts)}<span class="t">${nf.format(r.total)}</span></li>`;
   }).join('') : '<li><span></span><span>Κανείς ακόμα.</span><span></span><span></span></li>';
+  markCuts($('#lbList'));
   $('#lbNote').textContent = !b.me_played
     ? (on ? `🔒 Οι απαντήσεις τους ανοίγουν μόλις μπει το σκορ σου για το #${n}.` : '🔒 Μπες στην κατάταξη για να δεις τις απαντήσεις τους.')
     : b.rows.length > 1 ? 'Πάτα ένα όνομα για να δεις τις απαντήσεις του/της στον χάρτη.' : '';
@@ -2235,8 +2318,12 @@ gate.addEventListener('close', () => { if ($('#lbGateNo').checked && !lbOn()) lb
 /* the leaderboard: every player on the board (the friend's get_history), opened like «Στατιστικά» and «Αρχείο».
    Wins are counted here from each player's days: first of the day among those who played it on the day
    (archive games, `late`, neither win nor take a win away), as on the day's board.
-   «Δεκέμβριος | Όλα» (the owner, 4 Dec 2026): the month counts only its own days (average, days, wins). */
+   «Δεκέμβριος | Όλα» (the owner, 4 Dec 2026): the month counts only its own days (average, days, wins).
+   «Ιστορικό νικητών» (the owner, 5 Dec 2026): every day from #1 to today, newest first, with the day's winner (a
+   tie: a row each), the score and «Τέλεια» (rounds of 1,000 points, `perfect` from get_history; "–" until the
+   database sends it); a row opens that winning game. A player's own days show 🏆 on the days they won. */
 const LB_MONTH = { key: '2026-12', name: 'Δεκέμβριος' };  // what after December: the owner decides
+const WIN_PERFECT = true;  // «Τέλεια» in «Ιστορικό νικητών» (the weekly game: no, a tap is almost never exact)
 let grpH = null, grpScope = LB_MONTH ? 'm' : 'all';
 async function openGroup() {
   const d = $('#grp');
@@ -2249,10 +2336,9 @@ async function openGroup() {
 }
 function renderGroup() {
   const month = !!LB_MONTH && grpScope === 'm';
-  if (LB_MONTH) {
-    $('#grpScope').hidden = false; $('#grpMonth').textContent = LB_MONTH.name;
-    for (const b of $('#grpScope').children) b.setAttribute('aria-pressed', String(b.dataset.v === grpScope));
-  }
+  $('#grpScope').hidden = false; $('#grpMonth').hidden = !LB_MONTH;
+  if (LB_MONTH) $('#grpMonth').textContent = LB_MONTH.name;
+  for (const b of $('#grpScope').children) b.setAttribute('aria-pressed', String(b.dataset.v === grpScope));
   let ps = (grpH && grpH.players || []).map(p => ({ ...p, days: p.days || [] }));
   if (month) ps = ps.map(p => {
     const days = p.days.filter(x => String(x.day).startsWith(LB_MONTH.key));
@@ -2262,22 +2348,53 @@ function renderGroup() {
   if (!ps.length) { $('#grpBody').innerHTML = `<p class="empty">${month ? 'Κανείς δεν έχει παίξει ακόμα αυτόν τον μήνα.' : 'Κανείς στην κατάταξη ακόμα.'}</p>`; return; }
   const best = {};
   for (const p of ps) for (const x of p.days) if (!x.late) best[x.day] = Math.max(best[x.day] ?? -1, x.total);
-  for (const p of ps) p.w = p.days.filter(x => !x.late && x.total === best[x.day]).length;
+  const won = x => !x.late && x.total === best[x.day];
+  for (const p of ps) p.w = p.days.filter(won).length;
+  if (grpScope === 'wins') {
+    const by = {};
+    for (const p of ps) for (const x of p.days) if (won(x)) (by[x.day] ||= []).push({ p, x });
+    const pf = s => WIN_PERFECT ? `<span class="pf">${s}</span>` : '';
+    let h = `<li class="hd"><span></span><span></span><span class="sc">Σκορ</span>${pf('<span title="Τέλεια: γύροι με 1.000 πόντους">🎯</span>')}</li>`;
+    for (let n = dayNum(todayKey()); n >= 1; n--) {
+      const day = keyOfNum(n), ws = by[day] || [];  // a leading weekday ("Τετ ") folds away on phones
+      const when = `<span class="dn">#${n} · </span>${esc(archShortFmt.format(keyDate(day))).replace(/^(\D+?) (?=\d)/, '<span class="wd">$1 </span>')}`;
+      const cls = (k, c) => { const l = [c, k === Math.max(ws.length, 1) - 1 && MONTH_LINES.includes(day) ? 'mline' : ''].filter(Boolean).join(' '); return l ? ` class="${l}"` : ''; };
+      if (!ws.length) { h += `<li${cls(0, 'nw')}><span>${when}</span><span>—</span><span></span>${pf('')}</li>`; continue; }
+      ws.forEach(({ p, x }, k) => { h += `<li${cls(k, p.me ? 'me' : '')}><button type="button" data-p="${esc(p.pid)}" data-day="${esc(day)}" data-me="${p.me ? 1 : ''}"><span>${when}${p.me || lbMineDone(day) ? '' : ' <span class="lk">🔒</span>'}</span><span class="pn cutn">${cutName(p.name)}</span><span class="sc">${nf.format(x.total)}</span>${pf(Number.isInteger(x.perfect) ? x.perfect + '/5' : '–')}</button></li>`; });
+    }
+    $('#grpBody').innerHTML = `<ol class="grp wins${WIN_PERFECT ? '' : ' np'}">${h}</ol>`;
+    markCuts($('#grpBody'));
+    return;
+  }
   ps.sort((a, b) => b.avg - a.avg || b.games - a.games);
   const LB_MIN = 2;  // a place by average from this many days on (the owner: 2 in the daily games)
   const main = ps.filter(p => p.games >= LB_MIN), few = ps.filter(p => p.games < LB_MIN);
-  const row = (p, i) => `<li${p.me ? ' class="me"' : ''}><details><summary class="prow"><span>${i == null ? '–' : i + 1 + '.'}</span><span class="pn">${esc(p.name)}<small>${p.games} ${p.games === 1 ? 'μέρα' : 'μέρες'}</small></span><span class="v">${nf.format(p.avg)}</span><span class="w">${p.w ? '🏆 ' + p.w : '·'}</span></summary>`
-    + `<ol class="pdays">${p.days.map(x => `<li><button type="button" data-p="${esc(p.pid)}" data-day="${esc(x.day)}" data-me="${p.me ? 1 : ''}"><span>#${dayNum(x.day)} · ${esc(archShortFmt.format(keyDate(x.day)))}${x.late ? ' · αρχείο' : ''}${p.me || lbMineDone(x.day) ? '' : ' <span class="lk">· 🔒 δεν την έπαιξες</span>'}</span><span>${nf.format(x.total)}</span></button></li>`).join('')}</ol></details></li>`;
+  const row = (p, i) => `<li${p.me ? ' class="me"' : ''}><details><summary class="prow"><span>${i == null ? '–' : i + 1 + '.'}</span><span class="pn cutn">${cutName(p.name)}<small>${p.games} ${p.games === 1 ? 'μέρα' : 'μέρες'}</small></span><span class="v">${nf.format(p.avg)}</span><span class="w">${p.w ? '🏆 ' + p.w : '·'}</span></summary>`
+    + `<ol class="pdays">${p.days.map(x => `<li><button type="button" data-p="${esc(p.pid)}" data-day="${esc(x.day)}" data-me="${p.me ? 1 : ''}"><span>#${dayNum(x.day)} · ${esc(archShortFmt.format(keyDate(x.day)))}${won(x) ? ' 🏆' : ''}${x.late ? ' · αρχείο' : ''}${p.me || lbMineDone(x.day) ? '' : ' <span class="lk">· 🔒 δεν την έπαιξες</span>'}</span><span>${nf.format(x.total)}</span></button></li>`).join('')}</ol></details></li>`;
   $('#grpBody').innerHTML = `<ol class="grp"><li class="sep hd"><div class="prow"><span></span><span></span><span>μέσος όρος</span><span>νίκες</span></div></li>${main.map((p, i) => row(p, i)).join('')}`
     + (few.length ? `<li class="sep">Κάτω από ${LB_MIN} μέρες παίχτηκαν, ανεπαρκή στατιστικά</li>${few.map(p => row(p, null)).join('')}` : '') + '</ol>';
+  markCuts($('#grpBody'));
 }
+// a long name: its text, then the red dots (shown by markCuts only where the name doesn't fit)
+const cutName = n => `<span class="pt">${esc(n)}</span><span class="more" title="Όλο το όνομα">…</span>`;
+function markCuts(root) {
+  for (const n of root.querySelectorAll('.cutn:not(.open)')) { const t = n.firstChild; n.classList.toggle('cut', t.scrollWidth > t.clientWidth + 1); }
+}
+addEventListener('resize', () => { markCuts($('#lbList')); if ($('#grp').open) markCuts($('#grpBody')); });
+// a tap on the dots: the whole name, and nothing else (no game opens, no list unfolds)
+document.addEventListener('click', e => {
+  const m = e.target.closest('.cutn.cut:not(.open) > .more');
+  if (!m) return;
+  e.preventDefault(); e.stopPropagation();
+  m.parentElement.classList.add('open');
+}, true);
 $('#grpScope').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (!b || !grpH) return; grpScope = b.dataset.v; renderGroup(); });
 $('#grpBtn').addEventListener('click', openGroup);
 if (PRACTICE) $('#grpBtn').hidden = true;
 $('#grpClose').addEventListener('click', () => closeDlg($('#grp')));
 $('#grp').addEventListener('click', async e => {
   if (e.target.id === 'grp') return closeDlg(e.target);
-  const b = e.target.closest('.pdays button[data-day]');
+  const b = e.target.closest('.pdays button[data-day], .wins button[data-day]');
   if (!b) return;
   const day = b.dataset.day, li = b.closest('li');
   const say = t => { li.parentElement.querySelectorAll('.gmsg').forEach(x => x.remove()); li.insertAdjacentHTML('beforeend', `<p class="gmsg">${t}</p>`); };
