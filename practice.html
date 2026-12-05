@@ -75,7 +75,7 @@ a:hover { text-decoration-style: solid; }
   html, body { height: 100%; }
   .app { height: 100%; }
   .chart { flex: 1; min-width: 0; height: 100%; }
-  .side { width: 392px; flex: none; overflow-y: auto; border-left: 2px solid var(--foreground); background: var(--background); }
+  .side { width: 392px; flex: none; overflow-y: auto; border-right: 2px solid var(--foreground); background: var(--background); }
   .side .pad { padding-left: 24px; }
   .log { flex: 1; }
 }
@@ -86,6 +86,7 @@ a:hover { text-decoration-style: solid; }
   .chart { order: 2; height: 62vh; height: min(62svh, 620px, calc(100vw + 40px)); min-height: 300px; border-block: 2px solid var(--foreground); }
   .panel { order: 3; }
   .log { order: 4; }
+  .ver { order: 5; }
   .pad { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 }
 
@@ -275,6 +276,8 @@ button.pip:hover { transform: translateY(-2px); box-shadow: 0 2px 0 var(--foregr
 .rounds li.pick:hover { background: var(--muted); }
 .rounds li.sel { background: var(--muted); box-shadow: inset 4px 0 0 var(--foreground); }
 .credits { margin: 22px 0 0; font-size: 12px; color: var(--muted-foreground); }
+/* the version, bottom left of the page (desktop: bottom of the side column, not over the map) */
+.ver { margin: -18px 0 0; padding-block: 0 8px; font: 500 10px var(--mono); letter-spacing: .06em; color: var(--muted-foreground); opacity: .6; user-select: text; -webkit-user-select: text; }
 
 @media (max-width: 859.98px) {
   /* on phones the counter boxes sit at the end of the page, so they never cover the answer box */
@@ -591,6 +594,7 @@ a.secondary { display: inline-flex; align-items: center; text-decoration: none; 
       <ol class="rounds" id="rounds"></ol>
       <p class="credits">Κάθε μέρα το παιχνίδι ανανεώνεται με 5 καινούργια μέρη. Το σημάδι πέφτει σε πόλεις και χωριά με 100+ κατοίκους, εκτός από κεντρικά προάστια. Δεδομένα: Wikidata, Natural Earth, geoBoundaries, OpenStreetMap.</p>
     </section>
+    <p class="ver pad" id="ver">v1.2.2</p>
   </div>
 
   <section class="chart" id="chart" aria-label="Χάρτης">
@@ -1136,16 +1140,20 @@ $('#arch').addEventListener('click', e => {
 });
 if (PRACTICE) $('#archBtn').hidden = true;
 const SITE = 'https://diomidism.github.io/gamwtonkreza2/';
-// a shared link: #<day number>[a]-<the five answers' qids in base 36, dot-separated>-<name>
-// ("a": played from the archive). The places and the points come from the day itself.
+// a shared link: #<day number>[a]-<the five answers' qids in base 36, dot-separated; empty = the right place>-<name>
+// ("a": played from the archive). The places and the points come from the day itself. The name keeps its letters
+// as typed (Greek too: "Γιώργος", not "%CE%93%CE%B9..."); anything else is %-encoded, so the link stays whole.
+const linkName = s => [...s].map(c => /[\p{L}\p{N}]/u.test(c) ? c : encodeURIComponent(c).replace(/[-_.!~*'()]/g, x => '%' + x.charCodeAt(0).toString(16).toUpperCase())).join('');
 function shareLink() {
-  return SITE + '#' + dayNum(S.day) + (S.arch ? 'a' : '') + '-' + S.guesses.map(g => g.q.toString(36)).join('.') + '-' + encodeURIComponent(store.get('name', '').trim());
+  return SITE + '#' + dayNum(S.day) + (S.arch ? 'a' : '') + '-' + S.guesses.map((g, k) => g.q === S.targets[k] ? '' : g.q.toString(36)).join('.') + '-' + linkName(store.get('name', '').trim());
 }
 function parseShare(h) {
-  const m = /^#(\d{1,5})(a?)-([0-9a-z]{1,8}(?:\.[0-9a-z]{1,8}){4})-(.*)$/.exec(h);
+  const m = /^#(\d{1,5})(a?)-([0-9a-z]{0,8}(?:\.[0-9a-z]{0,8}){4})-(.*)$/.exec(h);
   if (!m) return null;
-  const n = +m[1], qs = m[3].split('.').map(x => parseInt(x, 36));
-  if (n < 1 || n > dayNum(todayKey()) || !qs.every(q => BYQ.has(q))) return null;
+  const n = +m[1];
+  if (n < 1 || n > dayNum(todayKey())) return null;
+  const tg = dailyTargets(keyOfNum(n)), qs = m[3].split('.').map((x, k) => x ? parseInt(x, 36) : tg[k]);
+  if (!qs.every(q => BYQ.has(q))) return null;
   let name = '';
   try { name = decodeURIComponent(m[4]); } catch { name = m[4]; }
   name = name.replace(/\s+/g, ' ').trim().slice(0, 24) || 'Φίλος';
@@ -1944,7 +1952,7 @@ const lbUnround = r => ({ q: r.q, d: r.d, pts: r.pts });  // a round from the bo
 function lbShareHash(day, g) {  // a player's game from the board -> the address of the shared view, or null
   const qs = (g.rounds || []).map(r => r.q);
   if (qs.length !== 5 || !qs.every(q => BYQ.has(q))) return null;
-  return '#' + dayNum(day) + (g.late ? 'a' : '') + '-' + qs.map(q => q.toString(36)).join('.') + '-' + encodeURIComponent(g.name || 'Φίλος');
+  return '#' + dayNum(day) + (g.late ? 'a' : '') + '-' + qs.map(q => q.toString(36)).join('.') + '-' + linkName(g.name || 'Φίλος');
 }
 const rndHex = n => [...crypto.getRandomValues(new Uint8Array(n))].map(b => b.toString(16).padStart(2, '0')).join('');
 const uuid4 = () => { const h = rndHex(16); return `${h.slice(0, 8)}-${h.slice(8, 12)}-4${h.slice(13, 16)}-${'89ab'[parseInt(h[16], 16) & 3]}${h.slice(17, 20)}-${h.slice(20, 32)}`; };
