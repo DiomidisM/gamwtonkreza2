@@ -527,7 +527,7 @@ a.secondary { display: inline-flex; align-items: center; text-decoration: none; 
     <header class="top pad">
       <div class="brand">
         <h1><span class="hname">gamwtonkreza2</span> <span class="practag" id="archtag" hidden>Αρχείο</span></h1>
-        <div class="dateline"><p class="date" id="date"></p><span class="dlinks"><button type="button" class="linkbtn" id="statsBtn">Στατιστικά</button><button type="button" class="linkbtn" id="archBtn">Αρχείο</button><!--lb--><button type="button" class="linkbtn" id="grpBtn">Leaderboard</button><!--/lb--></span></div>
+        <div class="dateline"><p class="date" id="date"></p><span class="dlinks"><button type="button" class="linkbtn" id="statsBtn">Στατιστικά</button><button type="button" class="linkbtn" id="archBtn">Αρχείο</button><!--lb--><button type="button" class="linkbtn" id="grpBtn">Leaderboard</button><a class="linkbtn" id="leagueLink" href="https://docs.google.com/spreadsheets/d/1-HR5_dcXvQES6DCbxcX4I3YNOs-FOz3OmzABrm1fQs4/edit?usp=sharing" target="_blank" rel="noopener">Excel ↗</a><!--/lb--></span></div>
       </div>
       <p class="tag">Βρες την πόλη ή το χωριό που απεικονίζεται στο χάρτη, όσο πιο κοντά γίνεται κάθε φορά.</p>
       <div class="status">
@@ -612,7 +612,7 @@ a.secondary { display: inline-flex; align-items: center; text-decoration: none; 
       <ol id="lbList"></ol>
       <p class="lbnote" id="lbNote"></p>
       <div class="lbjoin" id="lbJoin" hidden>
-        <p>Μπες στην κατάταξη της παρέας: το σκορ σου θα μπαίνει μόνο του κάθε φορά που τελειώνεις ένα παιχνίδι.</p>
+        <p id="lbJoinTxt">Μπες στην κατάταξη της παρέας: το σκορ σου θα μπαίνει μόνο του κάθε φορά που τελειώνεις ένα παιχνίδι.</p>
         <button type="button" class="primary" id="lbJoinBtn">Μπες στην κατάταξη</button>
         <form class="lbform" id="lbForm" hidden novalidate>
           <input id="lbname" type="text" maxlength="24" autocomplete="nickname" placeholder="Το όνομά σου" aria-label="Το όνομά σου">
@@ -625,7 +625,7 @@ a.secondary { display: inline-flex; align-items: center; text-decoration: none; 
         </form>
         <p class="why" id="lbWhy" hidden>Το όνομα το γράφεις μία φορά, σε αυτή τη συσκευή. Στέλνονται μόνο το όνομα, τα σκορ και οι απαντήσεις σου.</p>
       </div>
-      <p class="lbme" id="lbMe" hidden><span>Στην κατάταξη ως <b id="lbMeName"></b></span><button type="button" class="linkbtn" id="lbSyncBtn">Παίξε και από άλλη συσκευή</button><button type="button" class="linkbtn" id="lbLeave">Βγες από την κατάταξη</button></p>
+      <p class="lbme" id="lbMe" hidden><span>Στην κατάταξη ως <b id="lbMeName"></b></span><button type="button" class="linkbtn" id="lbSyncBtn">Παίξε και από άλλη συσκευή</button></p>
       <div class="lbsync" id="lbSync" hidden>
         <p id="lbSyncMsg"></p>
         <input id="lbSyncLink" type="text" readonly aria-label="Ο προσωπικός σου σύνδεσμος" hidden>
@@ -641,7 +641,7 @@ a.secondary { display: inline-flex; align-items: center; text-decoration: none; 
       <ol class="rounds" id="rounds"></ol>
       <p class="credits">Κάθε μέρα το παιχνίδι ανανεώνεται με 5 καινούργια μέρη. Το σημάδι πέφτει σε πόλεις και χωριά με 100+ κατοίκους, εκτός από κεντρικά προάστια. Δεδομένα: Wikidata, Natural Earth, geoBoundaries, OpenStreetMap.</p>
     </section>
-    <p class="ver pad" id="ver">v1.3.0 · 6/12/26</p>
+    <p class="ver pad" id="ver">v1.3.1 · 6/12/26</p>
   </div>
 
   <section class="chart" id="chart" aria-label="Χάρτης">
@@ -691,7 +691,7 @@ a.secondary { display: inline-flex; align-items: center; text-decoration: none; 
 <dialog id="lbGate" lang="el" aria-labelledby="lbGateTitle">
   <div class="dlg">
     <div class="dlg-head"><h2 id="lbGateTitle">Μπες στην κατάταξη</h2><button type="button" class="dlg-close" id="lbGateClose" aria-label="Κλείσιμο"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-    <p class="gtxt">Μπες στην κατάταξη της παρέας: το σκορ σου θα μπαίνει μόνο του κάθε φορά που τελειώνεις ένα παιχνίδι, από όποια συσκευή κι αν παίζεις.</p>
+    <p class="gtxt" id="lbGateTxt">Μπες στην κατάταξη της παρέας: το σκορ σου θα μπαίνει μόνο του κάθε φορά που τελειώνεις ένα παιχνίδι, από όποια συσκευή κι αν παίζεις.</p>
     <div class="gbtns"><button type="button" class="primary" id="lbGateName" autofocus>Μπες με όνομα</button><button type="button" class="secondary" id="lbGateCode">Έχω κωδικό από άλλη συσκευή</button></div>
     <form class="gform" id="lbGateNameForm" hidden novalidate>
       <input id="lbgname" type="text" maxlength="24" autocomplete="nickname" placeholder="Το όνομά σου" aria-label="Το όνομά σου">
@@ -702,7 +702,7 @@ a.secondary { display: inline-flex; align-items: center; text-decoration: none; 
       <button type="submit" class="primary">Σύνδεση</button>
     </form>
     <p class="gnote" id="lbGateNote" aria-live="polite"></p>
-    <div class="gfoot"><label class="gno"><input type="checkbox" id="lbGateNo"> Δεν θέλω να μπω στην κατάταξη</label><button type="button" class="linkbtn" id="lbGateLater">Όχι τώρα</button></div>
+    <div class="gfoot"><label class="gno"><input type="checkbox" id="lbGateNo"> <span id="lbGateNoTxt">Δεν θέλω να μπω στην κατάταξη</span></label><button type="button" class="linkbtn" id="lbGateLater">Όχι τώρα</button></div>
 <!--/LB-->
   </div>
 </dialog>
@@ -901,6 +901,7 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem(`gamwtonkreza2.v${SAVE_V}.` + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v) { if (PRACTICE) return; try { localStorage.setItem(`gamwtonkreza2.v${SAVE_V}.` + k, JSON.stringify(v)); } catch { /* storage unavailable */ } },
 };
+let shareOn = true;  // the "share your answers" tick: on at every visit, an untick is not saved
 
 /* ---------- game state ---------- */
 let S = null;
@@ -1026,7 +1027,8 @@ function renderAll() {
     $('#sharelink').hidden = !you || PRACTICE;
     $('#mine').hidden = you;
     $('#practwrap').hidden = PRACTICE || !you;
-    $('#shareAns').checked = !!store.get('shareAns', false);
+    // always ticked when the page opens (the owner, 6 Dec 2026); an untick holds only for this visit
+    $('#shareAns').checked = shareOn;
     $('#myname').value = store.get('name', '');
     renderName(false);
     // a shared link opened before this day was played: once it is, offer the results it held
@@ -1393,7 +1395,7 @@ $('#myname').addEventListener('blur', nameDone);
 $('#myname').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); nameDone(); $('#share').focus({ preventScroll: true }); } });
 $('#namechg').addEventListener('click', () => { renderName(true); $('#myname').focus(); $('#myname').select(); });
 $('#shareAns').addEventListener('change', e => {
-  store.set('shareAns', e.target.checked);
+  shareOn = e.target.checked;
   renderName(false);
   $('#sharemsg').textContent = '';
   if (e.target.checked && !store.get('name', '').trim()) $('#myname').focus();
@@ -2000,6 +2002,10 @@ window.visualViewport?.addEventListener('resize', fitTypingSoon);
 const SB_URL = 'https://qronnlwcmixfmkknsnlr.supabase.co';  // the owner's project (since 28 Nov 2026; supabase/schema.sql)
 const SB_KEY = 'sb_publishable_s2-mlgMZL3iURNiVz-AZ5w_OLU_CjY-';
 const NIL = '00000000-0000-4000-8000-000000000000';
+// closed to new players from this day, Greek time (the owner, 6 Dec 2026; the database refuses them too:
+// supabase/2026-12-06_closed.sql): only «Έχω κωδικό από άλλη συσκευή» is left; nobody leaves from the page
+const LB_CLOSED = '2026-12-06';  // the owner moved it to the same day (6 Dec 2026, evening)
+const lbClosed = () => todayKey() >= LB_CLOSED;
 // what differs in the weekly game (make_weekly.py changes these lines): its database functions (wk_*, its
 // own tables), its rounds (clicks), its share address; the identity and name stay gamwtonkreza2's (lbStore),
 // so a player joins once and is the same player on both boards
@@ -2192,6 +2198,7 @@ function lbRender() {
   $('#lbMe').hidden = !on || playing;
   $('#lbMeName').textContent = lbStore.get('name', '').trim();
   $('#lbJoin').hidden = on || !own || playing;
+  lbClosedLook();
   box.hidden = false;
   if (!LB || LB.day !== S.day) { $('#lbHead').textContent = `Η παρέα στο #${n}`; $('#lbList').innerHTML = ''; $('#lbNote').textContent = 'Φόρτωση…'; return; }
   if (LB.err) { $('#lbHead').textContent = `Η παρέα στο #${n}`; $('#lbList').innerHTML = ''; $('#lbNote').textContent = LB_ERR(); return; }
@@ -2216,7 +2223,7 @@ function lbRender() {
   }).join('') : '<li><span></span><span>Κανείς ακόμα.</span><span></span><span></span></li>';
   markCuts($('#lbList'));
   $('#lbNote').textContent = !b.me_played
-    ? (on ? `🔒 Οι απαντήσεις τους ανοίγουν μόλις μπει το σκορ σου για το #${n}.` : '🔒 Μπες στην κατάταξη για να δεις τις απαντήσεις τους.')
+    ? (on ? `🔒 Οι απαντήσεις τους ανοίγουν μόλις μπει το σκορ σου για το #${n}.` : lbClosed() ? '🔒 Οι απαντήσεις τους φαίνονται μόνο σε όσους είναι στην κατάταξη.' : '🔒 Μπες στην κατάταξη για να δεις τις απαντήσεις τους.')
     : b.rows.length > 1 ? 'Πάτα ένα όνομα για να δεις τις απαντήσεις του/της στον χάρτη.' : '';
 }
 // the daily <-> weekly button: beside «Εξάσκηση» on the results, else by the rounds
@@ -2244,7 +2251,18 @@ async function lbPick(li) {
 }
 $('#lbList').addEventListener('click', e => { const li = e.target.closest('li[data-pid]'); if (li) lbPick(li); });
 $('#lbList').addEventListener('keydown', e => { const li = e.target.closest('li[data-pid]'); if (li && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); lbPick(li); } });
+// after the board closed: the box and the sign-in window offer only the code from another device
+function lbClosedLook() {
+  if (!lbClosed()) return;
+  $('#lbJoinTxt').textContent = 'Η κατάταξη έκλεισε για νέους παίκτες. Είσαι ήδη μέσα από άλλη συσκευή; Σύνδεσε κι αυτήν:';
+  $('#lbJoinBtn').textContent = 'Έχω κωδικό από άλλη συσκευή';
+  $('#lbGateTitle').textContent = 'Κατάταξη της παρέας';
+  $('#lbGateTxt').textContent = 'Η κατάταξη έκλεισε για νέους παίκτες. Αν είσαι ήδη μέσα από άλλη συσκευή, σύνδεσε κι αυτήν με έναν κωδικό.';
+  $('#lbGateName').hidden = true;
+  $('#lbGateNoTxt').textContent = 'Δεν είμαι στην κατάταξη: να μην ξαναβγεί';
+}
 $('#lbJoinBtn').addEventListener('click', () => {
+  if (lbClosed()) { $('#lbJoinBtn').hidden = true; $('#lbCodeForm').hidden = false; $('#lbcode').focus(); return; }
   $('#lbJoinBtn').hidden = true; $('#lbForm').hidden = false; $('#lbWhy').hidden = false;
   $('#lbname').value = lbStore.get('name', '').trim(); $('#lbname').focus();
 });
@@ -2258,6 +2276,7 @@ async function lbRegister(nm, say, field) {
   catch (err) {
     say(/name taken/.test(err.message)
       ? `Το όνομα «${nm}» το έχει ήδη κάποιος. Αν είσαι εσύ από άλλη συσκευή, πάτα «Έχω κωδικό». Αλλιώς διάλεξε άλλο όνομα.`
+      : /closed/.test(err.message) ? 'Η κατάταξη έκλεισε για νέους παίκτες. Αν είσαι ήδη μέσα από άλλη συσκευή, πάτα «Έχω κωδικό».'
       : LB_LOCAL ? LB_ERR() : 'Δεν έγινε τώρα. Δοκίμασε ξανά σε λίγο.');
     field.focus(); return false;
   }
@@ -2297,7 +2316,9 @@ function lbGateShow() {
   if (PRACTICE || LB_LOCAL || lbOn() || lbStore.get('lb.no', false) || !S || S.shared || pend) return;
   if (document.querySelector('dialog[open]')) return;
   $('#lbGateNameForm').hidden = true; $('#lbGateCodeForm').hidden = true; $('#lbGateNo').checked = false; gateSay('');
+  lbClosedLook();
   if (typeof gate.showModal === 'function') gate.showModal(); else gate.setAttribute('open', '');
+  if (lbClosed()) $('#lbGateCode').focus();
 }
 $('#lbGateName').addEventListener('click', () => {
   $('#lbGateCodeForm').hidden = true; $('#lbGateNameForm').hidden = false; gateSay('');
@@ -2310,7 +2331,9 @@ $('#lbGateCode').addEventListener('click', () => {
 });
 $('#lbGateNameForm').addEventListener('submit', e => { e.preventDefault(); lbRegister(lbCleanName($('#lbgname').value), gateSay, $('#lbgname')); });
 $('#lbGateCodeForm').addEventListener('submit', e => { e.preventDefault(); lbUseCode($('#lbgcode').value, gateSay, $('#lbgcode')); });
-$('#lbGateNo').addEventListener('change', () => gateSay($('#lbGateNo').checked ? 'Δεν θα ξαναβγεί. Αν αλλάξεις γνώμη: «Μπες στην κατάταξη» κάτω από τα αποτελέσματα.' : ''));
+$('#lbGateNo').addEventListener('change', () => gateSay(!$('#lbGateNo').checked ? ''
+  : lbClosed() ? 'Δεν θα ξαναβγεί. Ο κωδικός από άλλη συσκευή μπαίνει και κάτω από τα αποτελέσματα.'
+  : 'Δεν θα ξαναβγεί. Αν αλλάξεις γνώμη: «Μπες στην κατάταξη» κάτω από τα αποτελέσματα.'));
 $('#lbGateClose').addEventListener('click', () => closeDlg(gate));
 $('#lbGateLater').addEventListener('click', () => closeDlg(gate));
 gate.addEventListener('click', e => { if (e.target === gate) closeDlg(gate); });
@@ -2403,7 +2426,7 @@ $('#grp').addEventListener('click', async e => {
   let g;
   try { g = await rpc(LB_FN.game, { p_cookie: lbId(), p_player: b.dataset.p, p_day: day }); }
   catch (err) { return say('Δεν φορτώνει τώρα. Δοκίμασε ξανά σε λίγο.'); }
-  if (g && g.locked) return say(lbOn() ? 'Οι απαντήσεις ανοίγουν μόλις μπει το σκορ σου για αυτή τη μέρα.' : 'Μπες στην κατάταξη για να δεις τις απαντήσεις.');
+  if (g && g.locked) return say(lbOn() ? 'Οι απαντήσεις ανοίγουν μόλις μπει το σκορ σου για αυτή τη μέρα.' : lbClosed() ? 'Οι απαντήσεις φαίνονται μόνο σε όσους είναι στην κατάταξη.' : 'Μπες στην κατάταξη για να δεις τις απαντήσεις.');
   const hash = g && g.found ? lbShareHash(day, g) : null;
   if (!hash) return say('Αυτό το παιχνίδι δεν μπορεί να εμφανιστεί.');
   closeDlg($('#grp'));
@@ -2439,19 +2462,15 @@ $('#lbSyncBtn').addEventListener('click', async () => {
   const warn = 'Άνοιξέ τον μία φορά στην άλλη συσκευή (υπολογιστή, tablet) και θα είναι κι εκείνη εσύ στην κατάταξη. Μην τον στείλεις σε άλλους: όποιος τον ανοίξει παίζει ως εσύ.';
   const box = $('#lbSync'), field = $('#lbSyncLink');
   box.hidden = false;
-  const say = t => { $('#lbSyncMsg').innerHTML = (code ? `Στην άλλη συσκευή: «Μπες στην κατάταξη» → «Έχω κωδικό» και γράψε <b class="lbcodeshow">${code}</b> (ισχύει 15 λεπτά, μία φορά). Ή ` : '') + esc(t); };
+  const say = t => { $('#lbSyncMsg').innerHTML = (code ? `Στην άλλη συσκευή: «Έχω κωδικό από άλλη συσκευή» και γράψε <b class="lbcodeshow">${code}</b> (ισχύει 15 λεπτά, μία φορά). Ή ` : '') + esc(t); };
   const manual = () => { say((code ? 'αντίγραψε' : 'Αντίγραψε') + ' τον προσωπικό σου σύνδεσμο. ' + warn); field.hidden = false; field.value = link; field.focus(); field.select(); };
   if (code) say('άνοιξε εκεί τον προσωπικό σου σύνδεσμο (αντιγράφεται…). ' + warn);  // the code at once, whatever the clipboard does
   try {
     navigator.clipboard.writeText(link).then(() => { say((code ? 'άνοιξε εκεί' : 'Άνοιξε στην άλλη συσκευή') + ' τον προσωπικό σου σύνδεσμο, που μόλις αντιγράφηκε. ' + warn); field.hidden = true; }, manual);
   } catch { manual(); }
 });
-$('#lbLeave').addEventListener('click', async () => {
-  if (!confirm('Να βγεις από την κατάταξη;\n\nΘα σβηστούν από την κατάταξη το όνομα και όλα τα σκορ σου. Τα παιχνίδια και τα στατιστικά σου σε αυτή τη συσκευή μένουν.')) return;
-  try { await rpc('delete_me', { p_cookie: lbId(), p_fp: lbStore.get('lb.key', '') }); } catch (err) { $('#lbNote').textContent = 'Δεν έγινε τώρα. Δοκίμασε ξανά σε λίγο.'; return; }
-  lbStore.set('lb.on', false); lbStore.set('lb.id', ''); lbStore.set('lb.key', ''); lbStore.set('lb.no', true);
-  lbKey = ''; lbRender(); lbLoad(true);
-});
+// «Βγες από την κατάταξη» is gone (the owner, 6 Dec 2026): a player is removed only by the owner, in the SQL
+// Editor (remove_player). The old button: git history before 6 Dec 2026.
 
 /*/LB*/
 /* ---------- start ---------- */
