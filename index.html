@@ -696,7 +696,7 @@ a.secondary { display: inline-flex; align-items: center; text-decoration: none; 
       <ol class="rounds" id="rounds"></ol>
       <p class="credits">Κάθε μέρα το παιχνίδι ανανεώνεται με 5 καινούργια μέρη. Το σημάδι πέφτει σε πόλεις και χωριά με 100+ κατοίκους, εκτός από κεντρικά προάστια. Δεδομένα: Wikidata, Natural Earth, geoBoundaries, OpenStreetMap.</p>
     </section>
-    <p class="ver pad" id="ver">v1.3.1 · 6/12/26</p>
+    <p class="ver pad" id="ver">v1.4.1 · 7/12/26</p>
   </div>
 
   <section class="chart" id="chart" aria-label="Χάρτης">
@@ -2180,8 +2180,10 @@ const SB_KEY = 'sb_publishable_s2-mlgMZL3iURNiVz-AZ5w_OLU_CjY-';
 const NIL = '00000000-0000-4000-8000-000000000000';
 // closed to new players from this day, Greek time (the owner, 6 Dec 2026; the database refuses them too:
 // supabase/2026-12-06_closed.sql): only «Έχω κωδικό από άλλη συσκευή» is left; nobody leaves from the page
-const LB_CLOSED = '2026-12-06';  // the owner moved it to the same day (6 Dec 2026, evening)
-const lbClosed = () => todayKey() >= LB_CLOSED;
+// OPEN again since 7 Dec 2026 (the owner; v1.4.1): null = open, a date 'YYYY-MM-DD' closes it from that day
+// (then also `update lb_settings set closed_from = now();` in the database)
+const LB_CLOSED = null;
+const lbClosed = () => !!LB_CLOSED && todayKey() >= LB_CLOSED;
 // what differs in the weekly game (make_weekly.py changes these lines): its database functions (wk_*, its
 // own tables), its rounds (clicks), its share address; the identity and name stay gamwtonkreza2's (lbStore),
 // so a player joins once and is the same player on both boards
