@@ -703,7 +703,7 @@ a.secondary { display: inline-flex; align-items: center; text-decoration: none; 
       <ol class="rounds" id="rounds"></ol>
       <p class="credits">Κάθε μέρα το παιχνίδι ανανεώνεται με 5 καινούργια μέρη. Το σημάδι πέφτει σε πόλεις και χωριά με 100+ κατοίκους, εκτός από κεντρικά προάστια. Δεδομένα: Wikidata, Natural Earth, geoBoundaries, OpenStreetMap.</p>
     </section>
-    <p class="ver pad" id="ver">v1.4.2 · 7/12/26</p>
+    <p class="ver pad" id="ver">v1.4.3 · 11/12/26</p>
   </div>
 
   <section class="chart" id="chart" aria-label="Χάρτης">
@@ -2356,7 +2356,12 @@ async function lbLoad(force) {
 function lbGameState(day, g, targets) {
   const rs = g && g.found && !g.locked ? g.rounds : null;
   if (!Array.isArray(rs) || rs.length !== 5) return null;
-  if (!rs.every((r, k) => r.t == null || r.t === targets[k])) return null;  // not this day's places
+  // not this day's places: the board's own places, if it has them all (#1 and #2 were drawn otherwise back then:
+  // a device without its own save of those days was refused, «έπαιξες ήδη από άλλη συσκευή», 11 Dec 2026)
+  if (!rs.every((r, k) => r.t == null || r.t === targets[k])) {
+    if (!rs.every(r => BYQ.has(r.t))) return null;
+    targets = rs.map(r => r.t);
+  }
   const st = { v: SAVE_V, day, targets: targets.slice(), guesses: rs.map(lbUnround), round: 4, phase: 'done', lbSent: lbMark(), ...(g.late ? { arch: true } : {}) };
   return validState(st) ? st : null;
 }
@@ -2610,7 +2615,7 @@ $('#grpScope').addEventListener('click', e => { const b = e.target.closest('butt
 $('#grpBtn').addEventListener('click', openGroup);
 // «Excel»: the league sheet's published tabs inside the page, not the whole Google Sheets app (the owner, 7 Dec 2026).
 // A button per tab: [label, gid, range (optional: only that part of the tab)]; the link's own gid is the one shown first.
-const XL_TABS = [['Scores', '0'], ['Sorted Scores', '1980050855'], ['Leaderboard', '1881639900', 'O25:AC55']];
+const XL_TABS = [['Scores', '0'], ['Sorted Scores', '1980050855'], ['Leaderboard', '1881639900', 'O23:AC53']];
 let xlTab = null;
 function xlShow(gid) {
   const t = XL_TABS.find(x => x[1] === gid) || XL_TABS[0];
