@@ -571,6 +571,7 @@ a.secondary { display: inline-flex; align-items: center; text-decoration: none; 
 .gamesw { display: inline-block; padding: 3px 8px; border: 1.5px solid var(--foreground); background: var(--card); font: 600 10.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; color: var(--foreground); white-space: nowrap; }
 .gamesw:hover, .gamesw:focus-visible { background: var(--accent-neon); outline: none; }
 .logsw { float: right; margin-top: -2px; }  /* the daily <-> weekly button: by the rounds while playing, by «Εξάσκηση» at the end */
+#logsw .gamesw + .gamesw { margin-left: 6px; }
 #practwrap .gamesw { padding: 0 14px; min-height: 48px; display: inline-flex; align-items: center; border-width: 2px; font-size: 12px; }
 /* «Excel»: one tab of the league sheet (Google Sheets "publish to web") inside the page, read only */
 #xl { width: min(1400px, calc(100vw - 16px)); height: min(92vh, 1100px); max-height: none; padding: 0; overflow: hidden; background: var(--background); color: var(--foreground); border: 2px solid var(--foreground); box-shadow: 6px 6px 0 var(--foreground); }
@@ -697,13 +698,13 @@ a.secondary { display: inline-flex; align-items: center; text-decoration: none; 
 <!--/LB-->
     <section class="log pad">
 <!--LB-->
-      <div class="logsw" id="logsw"><a class="gamesw" id="gamesw" href="https://diomidism.github.io/gamwtonkreza2-weekly/">Εβδομαδιαίο →</a></div>
+      <div class="logsw" id="logsw"><a class="gamesw" id="gamesw" href="https://diomidism.github.io/gamwtonkreza2-weekly/">Εβδομαδιαίο →</a><a class="gamesw" id="gamesw2" href="https://diomidism.github.io/gamwtonkreza2-reverse-gtk/">Αντίστροφο →</a></div>
 <!--/LB-->
       <p class="eyebrow">Γύροι</p>
       <ol class="rounds" id="rounds"></ol>
       <p class="credits">Κάθε μέρα το παιχνίδι ανανεώνεται με 5 καινούργια μέρη. Το σημάδι πέφτει σε πόλεις και χωριά με 100+ κατοίκους, εκτός από κεντρικά προάστια. Δεδομένα: Wikidata, Natural Earth, geoBoundaries, OpenStreetMap.</p>
     </section>
-    <p class="ver pad" id="ver">v1.4.3 · 11/12/26</p>
+    <p class="ver pad" id="ver">v1.5.0 · 24/12/26</p>
   </div>
 
   <section class="chart" id="chart" aria-label="Χάρτης">
@@ -2425,7 +2426,7 @@ function lbRender() {
 // the daily <-> weekly button: beside «Εξάσκηση» on the results, else by the rounds
 function placeSw() {
   const end = S.phase === 'done' && shown() == null && !$('#practwrap').hidden;
-  (end ? $('#practwrap') : $('#logsw')).append($('#gamesw'));
+  (end ? $('#practwrap') : $('#logsw')).append($('#gamesw'), $('#gamesw2'));  // the other two games (since 24 Dec 2026: the αντίστροφο too)
 }
 // called on every render: draws the board from what is known, fetches it again when the day or the phase changed
 function lbSync() { if (PRACTICE) { $('#lb').hidden = true; return; } lbRender(); lbLoad(false); }
